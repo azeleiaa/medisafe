@@ -21,6 +21,12 @@ ThemeData temaMediSafe() {
       backgroundColor: navy,
       foregroundColor: Colors.white,
       centerTitle: false,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(28),
+          bottomRight: Radius.circular(28),
+        ),
+      ),
     ),
     cardTheme: CardThemeData(
       color: Colors.white,

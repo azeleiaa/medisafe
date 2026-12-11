@@ -7,7 +7,8 @@ import '../logic.dart';
 import '../providers.dart';
 import '../theme.dart';
 
-/// Beranda: jadwal berikutnya, banner stok, ringkasan, akses cepat, jadwal hari ini.
+/// Beranda ala desain: sapaan + hero navy gradasi + ringkasan
+/// + akses cepat + jadwal hari ini.
 class LayarBeranda extends ConsumerWidget {
   const LayarBeranda({super.key});
 
@@ -44,55 +45,73 @@ class LayarBeranda extends ConsumerWidget {
         : kepatuhan(diminumTepatWaktu: tepatHariIni, totalLewat: hariIni.length);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      backgroundColor: bgSoft,
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 104),
           children: [
-            Text('Selamat datang 👋',
-                style: TextStyle(fontSize: 12, color: Colors.white70)),
-            Text('Bu Sari',
-                key: Key('greeting-nama'),
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-          ],
-        ),
-        actions: [
-          IconButton(
-            key: Key('btn-notif'),
-            icon: const Icon(Icons.notifications_outlined),
-            tooltip: 'Notifikasi',
-            onPressed: () {},
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          if (menipis.isNotEmpty)
-            Container(
-              key: const Key('banner-low-stock'),
-              margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFEE2E2),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFFECACA)),
-              ),
-              child: Semantics(
-                label: 'Peringatan stok menipis',
-                child: Text(
-                  '⚠️ Stok menipis: ${menipis.map((o) => '${o.nama} (sisa ${sisaHariPenuh(stok: o.stokSaatIni, frekuensi: o.frekuensi, dosisPerMinum: o.dosisPerMinum)} hari)').join(', ')}. Segera beli lagi!',
-                  style: const TextStyle(
-                      color: Color(0xFFDC2626),
-                      fontWeight: FontWeight.w600,
-                      fontSize: 13),
+            // Sapaan
+            Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      colors: [Color(0xFFF6C9A0), Color(0xFFE8937C)],
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: const Text('👩', style: TextStyle(fontSize: 22)),
                 ),
-              ),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Selamat pagi,',
+                          style:
+                              TextStyle(fontSize: 12, color: Colors.grey)),
+                      Text('Bu Sari',
+                          key: Key('greeting-nama'),
+                          style: TextStyle(
+                              fontSize: 17, fontWeight: FontWeight.bold)),
+                    ],
+                  ),
+                ),
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white,
+                    border: Border.all(color: const Color(0xFFE5EAF1)),
+                  ),
+                  child: const Icon(Icons.notifications_outlined, size: 20),
+                ),
+              ],
             ),
-          if (berikutnya.isNotEmpty)
-            Card(
-              color: navy,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
+            const SizedBox(height: 12),
+            // Hero jadwal berikutnya
+            if (berikutnya.isNotEmpty)
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [navy, navy2],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [
+                    BoxShadow(
+                      color: navy.withValues(alpha: 0.25),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
                 child: Row(
                   children: [
                     Expanded(
@@ -101,86 +120,129 @@ class LayarBeranda extends ConsumerWidget {
                         children: [
                           const Text('Jadwal Berikutnya',
                               style: TextStyle(
-                                  color: Colors.white70, fontSize: 12)),
+                                  color: Color(0xFF9FB3C8), fontSize: 12)),
                           Text(fmtJam.format(berikutnya.first.jadwalPada),
                               style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.bold)),
+                                  fontSize: 30,
+                                  fontWeight: FontWeight.w800,
+                                  height: 1.3)),
                           Text(
-                            '${berikutnya.first.namaObat} • ${tampilDosis(berikutnya.first.dosis)}',
-                            style: const TextStyle(
-                                color: Color(0xFFCBD5E1), fontSize: 12),
-                          ),
+                              '${berikutnya.first.namaObat} • ${tampilDosis(berikutnya.first.dosis)} tablet',
+                              style: const TextStyle(
+                                  color: Color(0xFFCBD5E1),
+                                  fontSize: 12,
+                                  height: 1.7)),
+                          const Text('Hari ini, sesudah makan',
+                              style: TextStyle(
+                                  color: Color(0xFFCBD5E1),
+                                  fontSize: 12,
+                                  height: 1.7)),
                         ],
                       ),
                     ),
-                    const Text('💊', style: TextStyle(fontSize: 48)),
+                    const Text('💊', style: TextStyle(fontSize: 56)),
                   ],
                 ),
               ),
-            ),
-          const SizedBox(height: 12),
-          Text(fmtHari.format(sekarang),
-              style: const TextStyle(color: Colors.grey, fontSize: 12)),
-          const SizedBox(height: 4),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
+            if (menipis.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Container(
+                key: const Key('banner-low-stock'),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFEE2E2),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: const Color(0xFFFECACA)),
+                ),
+                child: Text(
+                  '⚠️ Stok menipis: ${menipis.map((o) => '${o.nama} (sisa ${sisaHariPenuh(stok: o.stokSaatIni, frekuensi: o.frekuensi, dosisPerMinum: o.dosisPerMinum)} hari)').join(', ')}. Segera beli lagi!',
+                  style: const TextStyle(
+                      color: Color(0xFFDC2626),
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                      height: 1.6),
+                ),
+              ),
+            ],
+            const SizedBox(height: 12),
+            // Ringkasan
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: navy.withValues(alpha: 0.07),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Ringkasan Obat',
-                      style: TextStyle(fontWeight: FontWeight.bold)),
+                  Row(
+                    children: [
+                      const Text('Ringkasan Obat',
+                          style: TextStyle(fontWeight: FontWeight.w800)),
+                      const Spacer(),
+                      Text(fmtHari.format(sekarang),
+                          style: const TextStyle(
+                              color: Colors.grey, fontSize: 11)),
+                    ],
+                  ),
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      Expanded(
-                          child: _Stat(
-                              nilai: '${persenHariIni.toStringAsFixed(0)}%',
-                              label: 'Tepat waktu')),
-                      Expanded(
-                          child:
-                              _Stat(nilai: '${hariIni.length}', label: 'Jadwal hari ini')),
-                      Expanded(
-                          child: _Stat(
-                              nilai: menipis.isEmpty
-                                  ? 'Aman'
-                                  : '${menipis.length} obat',
-                              label: 'Sisa stok min.')),
+                      _Stat(
+                          nilai: '${persenHariIni.toStringAsFixed(0)}%',
+                          label: 'Tepat waktu'),
+                      _Stat(
+                          nilai: '${hariIni.length}',
+                          label: 'Jadwal hari ini'),
+                      _Stat(
+                          nilai: menipis.isEmpty
+                              ? 'Aman'
+                              : '${menipis.length} obat',
+                          label: 'Sisa stok min.'),
                     ],
                   ),
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-          const Text('Akses Cepat',
-              style: TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              _Aksi('➕', 'Tambah', () => context.go('/obat/tambah')),
-              _Aksi('🗓️', 'Jadwal', () => context.go('/jadwal')),
-              _Aksi('📊', 'Riwayat', () => context.go('/riwayat')),
-              _Aksi('📦', 'Stok', () => context.go('/obat')),
-            ],
-          ),
-          const SizedBox(height: 12),
-          const Text('Jadwal Hari Ini',
-              key: Key('judul-jadwal-hari-ini'),
-              style: TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 8),
-          if (hariIni.isEmpty)
-            const Card(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: Text(
+            const SizedBox(height: 12),
+            const Text('Akses Cepat',
+                style: TextStyle(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                _Aksi('➕', 'Tambah', () => context.go('/obat/tambah')),
+                _Aksi('🗓️', 'Jadwal', () => context.go('/jadwal')),
+                _Aksi('📊', 'Riwayat', () => context.go('/riwayat')),
+                _Aksi('📦', 'Stok', () => context.go('/obat')),
+              ],
+            ),
+            const SizedBox(height: 12),
+            const Text('Jadwal Hari Ini',
+                key: Key('judul-jadwal-hari-ini'),
+                style: TextStyle(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 8),
+            if (hariIni.isEmpty)
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: const Color(0xFFE5EAF1)),
+                ),
+                child: const Text(
                     'Belum ada jadwal hari ini. Tambahkan obat dulu yuk!'),
               ),
-            ),
-          for (final j in hariIni) _KartuJadwal(jadwalId: j.id),
-        ],
+            for (final j in hariIni) _KartuJadwal(jadwalId: j.id),
+          ],
+        ),
       ),
     );
   }
@@ -191,14 +253,18 @@ class _Stat extends StatelessWidget {
   final String label;
   const _Stat({required this.nilai, required this.label});
   @override
-  Widget build(BuildContext context) => Column(
-        children: [
-          Text(nilai,
-              style:
-                  const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-          Text(label,
-              style: const TextStyle(fontSize: 10, color: Colors.grey)),
-        ],
+  Widget build(BuildContext context) => Expanded(
+        child: Column(
+          children: [
+            Text(nilai,
+                style: const TextStyle(
+                    fontSize: 15, fontWeight: FontWeight.bold, height: 1.2)),
+            const SizedBox(height: 2),
+            Text(label,
+                style: const TextStyle(
+                    fontSize: 10, color: Colors.grey, height: 1.3)),
+          ],
+        ),
       );
 }
 
@@ -211,15 +277,20 @@ class _Aksi extends StatelessWidget {
   Widget build(BuildContext context) => Expanded(
         child: GestureDetector(
           onTap: onTap,
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Column(
-                children: [
-                  Text(ikon, style: const TextStyle(fontSize: 20)),
-                  Text(label, style: const TextStyle(fontSize: 10)),
-                ],
-              ),
+          child: Container(
+            margin: const EdgeInsets.only(right: 8),
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: const Color(0xFFE5EAF1)),
+            ),
+            child: Column(
+              children: [
+                Text(ikon, style: const TextStyle(fontSize: 20)),
+                const SizedBox(height: 2),
+                Text(label, style: const TextStyle(fontSize: 10)),
+              ],
             ),
           ),
         ),
@@ -241,43 +312,58 @@ class _KartuJadwal extends ConsumerWidget {
         ditandaiPada: j.ditandaiPada,
         sekarang: sekarang);
     final sudah = j.ditandaiPada != null;
-    return Card(
-      child: ListTile(
-        leading: Text(DateFormat('HH.mm').format(j.jadwalPada),
-            style: const TextStyle(
-                fontSize: 16, fontWeight: FontWeight.bold)),
-        title: Text(j.namaObat),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('${tampilDosis(j.dosis)} diminum'),
-            const SizedBox(height: 4),
-            Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-              decoration: BoxDecoration(
-                color: latarStatus(status),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(labelStatus(status),
-                  style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                      color: warnaStatus(status))),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFE5EAF1)),
+      ),
+      child: Row(
+        children: [
+          Text(DateFormat('HH.mm').format(j.jadwalPada),
+              style:
+                  const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(j.namaObat,
+                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                Text('${tampilDosis(j.dosis)} diminum',
+                    style:
+                        const TextStyle(fontSize: 12, color: Colors.grey)),
+                const SizedBox(height: 4),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 10, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: latarStatus(status),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(labelStatus(status),
+                      style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: warnaStatus(status))),
+                ),
+              ],
             ),
-          ],
-        ),
-        trailing: sudah
-            ? FilledButton.tonal(
-                key: Key('btn-undo-${j.id}'),
-                onPressed: () => ctrl.batalkanTandai(j.id),
-                child: const Text('Batal'),
-              )
-            : FilledButton(
-                key: Key('btn-take-${j.id}'),
-                onPressed: () => ctrl.tandaiDiminum(j.id),
-                child: const Text('Diminum'),
-              ),
+          ),
+          sudah
+              ? FilledButton.tonal(
+                  key: Key('btn-undo-${j.id}'),
+                  onPressed: () => ctrl.batalkanTandai(j.id),
+                  child: const Text('Batal'),
+                )
+              : FilledButton(
+                  key: Key('btn-take-${j.id}'),
+                  onPressed: () => ctrl.tandaiDiminum(j.id),
+                  child: const Text('Diminum'),
+                ),
+        ],
       ),
     );
   }

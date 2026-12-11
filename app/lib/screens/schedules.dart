@@ -69,7 +69,7 @@ class _JadwalState extends ConsumerState<LayarJadwal> {
             child: tampil.isEmpty
                 ? const Center(child: Text('Tidak ada jadwal pada filter ini.'))
                 : ListView(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 104),
                     children: [
                       for (final e in grup.entries) ...[
                         Padding(
@@ -85,41 +85,68 @@ class _JadwalState extends ConsumerState<LayarJadwal> {
                                 ditandaiPada: j.ditandaiPada,
                                 sekarang: sekarang);
                             final sudah = j.ditandaiPada != null;
-                            return Card(
-                              child: ListTile(
-                                leading: Text(
-                                    DateFormat('HH.mm')
-                                        .format(j.jadwalPada),
-                                    style: const TextStyle(
-                                        fontWeight: FontWeight.bold)),
-                                title: Text(j.namaObat),
-                                subtitle: Container(
-                                  margin: const EdgeInsets.only(top: 4),
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 10, vertical: 3),
-                                  decoration: BoxDecoration(
-                                    color: latarStatus(s),
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: Text(labelStatus(s),
-                                      style: TextStyle(
-                                          fontSize: 11,
+                            return Container(
+                              margin: const EdgeInsets.only(bottom: 8),
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                    color: const Color(0xFFE5EAF1)),
+                              ),
+                              child: Row(
+                                children: [
+                                  Text(
+                                      DateFormat('HH.mm')
+                                          .format(j.jadwalPada),
+                                      style: const TextStyle(
                                           fontWeight: FontWeight.bold,
-                                          color: warnaStatus(s))),
-                                ),
-                                trailing: sudah
-                                    ? FilledButton.tonal(
-                                        key: Key('btn-undo-${j.id}'),
-                                        onPressed: () =>
-                                            ctrl.batalkanTandai(j.id),
-                                        child: const Text('Batal'),
-                                      )
-                                    : FilledButton(
-                                        key: Key('btn-take-${j.id}'),
-                                        onPressed: () =>
-                                            ctrl.tandaiDiminum(j.id),
-                                        child: const Text('Diminum'),
-                                      ),
+                                          fontSize: 16)),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(j.namaObat,
+                                            style: const TextStyle(
+                                                fontWeight:
+                                                    FontWeight.w600)),
+                                        const SizedBox(height: 4),
+                                        Container(
+                                          padding:
+                                              const EdgeInsets.symmetric(
+                                                  horizontal: 10,
+                                                  vertical: 3),
+                                          decoration: BoxDecoration(
+                                            color: latarStatus(s),
+                                            borderRadius:
+                                                BorderRadius.circular(20),
+                                          ),
+                                          child: Text(labelStatus(s),
+                                              style: TextStyle(
+                                                  fontSize: 11,
+                                                  fontWeight:
+                                                      FontWeight.bold,
+                                                  color: warnaStatus(s))),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  sudah
+                                      ? FilledButton.tonal(
+                                          key: Key('btn-undo-${j.id}'),
+                                          onPressed: () =>
+                                              ctrl.batalkanTandai(j.id),
+                                          child: const Text('Batal'),
+                                        )
+                                      : FilledButton(
+                                          key: Key('btn-take-${j.id}'),
+                                          onPressed: () =>
+                                              ctrl.tandaiDiminum(j.id),
+                                          child: const Text('Diminum'),
+                                        ),
+                                ],
                               ),
                             );
                           }),

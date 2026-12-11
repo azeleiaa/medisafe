@@ -2,17 +2,18 @@ appId: com.medisafe.medisafe
 ---
 - launchApp:
     clearState: true
+- assertVisible: ".*Jadwal Hari Ini.*"
 - takeScreenshot: home
 - tapOn:
-    text: ".*Tab 2 of 4"
+    text: "Obat"
 - takeScreenshot: obat
 - tapOn:
     text: ".*Tambah Obat.*"
 - takeScreenshot: obat-form
 - back
 - tapOn:
-    text: ".*Tab 3 of 4"
+    text: "Jadwal"
 - takeScreenshot: jadwal
 - tapOn:
-    text: ".*Tab 4 of 4"
+    text: "Riwayat"
 - takeScreenshot: riwayat

@@ -21,7 +21,7 @@ class LayarObat extends ConsumerWidget {
                   textAlign: TextAlign.center),
             )
           : ListView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 104),
               itemCount: state.obat.length,
               itemBuilder: (c, i) {
                 final o = state.obat[i];
@@ -35,9 +35,20 @@ class LayarObat extends ConsumerWidget {
                     dosisPerMinum: o.dosisPerMinum);
                 return Card(
                   key: Key('card-obat-${o.id}'),
-                  child: ListTile(
-                    leading: const Text('💊',
-                        style: TextStyle(fontSize: 30)),
+                  child: Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: ListTile(
+                      leading: Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF1F5F9),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        alignment: Alignment.center,
+                        child: const Text('💊',
+                            style: TextStyle(fontSize: 26)),
+                      ),
                     title: Text(o.nama,
                         key: Key('nama-obat-${o.id}')),
                     subtitle: Column(
@@ -99,6 +110,7 @@ class LayarObat extends ConsumerWidget {
                         if (ya == true) await ctrl.hapusObat(o.id);
                       },
                     ),
+                    ),
                   ),
                 );
               },
@@ -143,7 +155,7 @@ class _FormObatState extends ConsumerState<LayarFormObat> {
     return Scaffold(
       appBar: AppBar(title: const Text('Tambah Obat')),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 104),
         children: [
           TextField(
             key: const Key('field-nama'),

@@ -3,7 +3,7 @@ appId: com.medisafe.medisafe
 - launchApp:
     clearState: true
 - tapOn:
-    text: ".*Tab 2 of 4"
+    text: "Obat"
 - tapOn:
     text: ".*Tambah Obat.*"
 - tapOn: "Nama obat.*"
