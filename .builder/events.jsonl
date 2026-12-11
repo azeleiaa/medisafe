@@ -24,3 +24,35 @@
 {"t":"2026-12-11T11:00:00.759Z","stage":"design","level":"info","msg":"Desain disetujui: navbar SVG, spasi, navy muda"}
 {"t":"2026-12-11T11:00:00.828Z","stage":"build","level":"info","msg":"Mulai build - flutter create"}
 {"t":"2026-12-11T11:06:48.291Z","stage":"build","level":"info","msg":"Kode+tes hijau - commit & build APK"}
+{"t":"2026-12-11T11:16:02.654Z","stage":"build","level":"info","msg":"APK jadi - install & tur screenshot"}
+{"t":"2026-12-11T11:18:50.565Z","stage":"build","level":"info","msg":"Tur 5 layar lolos - siapkan promo"}
+{"t":"2026-12-11T11:18:50.646Z","stage":"build","level":"info","msg":"Hasil baru: Build android (APK debug)"}
+{"t":"2026-12-11T11:19:13.083Z","stage":"promo","level":"info","msg":"Render materi promo"}
+{"t":"2026-12-11T11:19:13.873Z","stage":"promo","level":"info","msg":"Hasil baru: Flyer A5 (PDF)"}
+{"t":"2026-12-11T11:19:14.451Z","stage":"promo","level":"info","msg":"Hasil baru: Brosur (PDF)"}
+{"t":"2026-12-11T11:19:14.631Z","stage":"promo","level":"info","msg":"Hasil baru: Post 1080x1080 (PNG)"}
+{"t":"2026-12-11T11:19:14.788Z","stage":"promo","level":"info","msg":"Promo selesai"}
+{"t":"2026-12-11T11:19:27.908Z","stage":"test","level":"info","msg":"E2E 5 alur di emulator"}
+{"t":"2026-12-11T11:19:27.981Z","stage":"test","level":"info","msg":"Tes tambah-obat (android): running"}
+{"t":"2026-12-11T11:20:21.863Z","stage":"test","level":"info","msg":"Tes tambah-obat (android): pass"}
+{"t":"2026-12-11T11:20:21.943Z","stage":"test","level":"info","msg":"Tes tandai-diminum (android): running"}
+{"t":"2026-12-11T11:20:43.202Z","stage":"test","level":"info","msg":"Tes tandai-diminum (android): pass"}
+{"t":"2026-12-11T11:20:43.272Z","stage":"test","level":"info","msg":"Tes batal-reset (android): running"}
+{"t":"2026-12-11T11:21:05.176Z","stage":"test","level":"info","msg":"Tes batal-reset (android): pass"}
+{"t":"2026-12-11T11:21:05.260Z","stage":"test","level":"info","msg":"Tes stok-menipis (android): running"}
+{"t":"2026-12-11T11:22:10.089Z","stage":"test","level":"error","msg":"Tes stok-menipis (android): fail"}
+{"t":"2026-12-11T11:22:10.166Z","stage":"test","level":"info","msg":"Tes riwayat (android): running"}
+{"t":"2026-12-11T11:22:32.142Z","stage":"test","level":"info","msg":"Tes riwayat (android): pass"}
+{"t":"2026-12-11T11:23:05.565Z","stage":"fix","level":"info","msg":"ISS-1 open: E2E stok: inputText menumpuk di atas default (107 bukan 7)"}
+{"t":"2026-12-11T11:23:05.634Z","stage":"fix","level":"info","msg":"ISS-1 fixing"}
+{"t":"2026-12-11T11:24:00.614Z","stage":"fix","level":"info","msg":"ISS-1 percobaan 1: pass"}
+{"t":"2026-12-11T11:24:00.672Z","stage":"fix","level":"info","msg":"ISS-1 fixed: Selektor flow diperbaiki (eraseText)"}
+{"t":"2026-12-11T11:24:55.312Z","stage":"test","level":"info","msg":"Tes tambah-obat (android): pass"}
+{"t":"2026-12-11T11:25:17.934Z","stage":"test","level":"info","msg":"Tes tandai-diminum (android): pass"}
+{"t":"2026-12-11T11:25:39.881Z","stage":"test","level":"info","msg":"Tes batal-reset (android): pass"}
+{"t":"2026-12-11T11:26:28.439Z","stage":"test","level":"info","msg":"Tes stok-menipis (android): pass"}
+{"t":"2026-12-11T11:26:49.553Z","stage":"test","level":"info","msg":"Tes riwayat (android): pass"}
+{"t":"2026-12-11T11:27:04.145Z","stage":"build","level":"info","msg":"Gerbang 2: Desain vs Hasil terverifikasi di emulator"}
+{"t":"2026-12-11T11:27:04.216Z","stage":"test","level":"info","msg":"5/5 E2E Android lolos"}
+{"t":"2026-12-11T11:27:04.274Z","stage":"fix","level":"info","msg":"ISS-1 teratasi, tidak ada issue tersisa"}
+{"t":"2026-12-11T11:27:04.334Z","stage":"fix","level":"info","msg":"Hasil baru: Laporan akhir"}

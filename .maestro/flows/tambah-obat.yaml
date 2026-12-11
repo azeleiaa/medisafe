@@ -1,21 +1,26 @@
 appId: com.medisafe.medisafe
 ---
 - launchApp
-- tapOn: "Obat"
-- tapOn: "Tambah Obat"
+- tapOn:
+    text: ".*Tab 2 of 4"
+- tapOn:
+    text: ".*Tambah Obat.*"
 - tapOn: "Nama obat.*"
 - inputText: "Paracetamol 500mg"
 - hideKeyboard
 - tapOn: "Dosis per minum"
+- eraseText: 10
 - inputText: "1"
 - hideKeyboard
 - tapOn: "Stok awal"
+- eraseText: 10
 - inputText: "10"
 - hideKeyboard
 - tapOn: "Lama pengobatan.*"
+- eraseText: 10
 - inputText: "3"
 - hideKeyboard
 - tapOn: "2x"
 - tapOn: "Simpan Obat"
-- assertVisible: "Paracetamol 500mg"
+- assertVisible: ".*Paracetamol 500mg.*"
 - takeScreenshot: tambah-obat

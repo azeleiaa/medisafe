@@ -8,9 +8,9 @@
     "prompt": "Aplikasi Flutter MediSafe untuk pasien atau keluarga mengatur jadwal minum obat dan mencatat kepatuhan. Bahasa Indonesia, data lokal shared_preferences/sqflite."
   },
   "current": {
-    "stage": "build",
-    "status": "running",
-    "message": "Kode+tes hijau - commit & build APK"
+    "stage": "fix",
+    "status": "done",
+    "message": "ISS-1 teratasi, tidak ada issue tersisa"
   },
   "stages": [
     {
@@ -32,27 +32,33 @@
     {
       "id": "build",
       "title": "Bangun Produk",
-      "status": "running",
-      "progress": 40,
-      "startedAt": "2026-12-11T11:00:00.827Z"
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-11T11:00:00.827Z",
+      "endedAt": "2026-12-11T11:27:04.144Z"
     },
     {
       "id": "promo",
       "title": "Bahan Promosi",
-      "status": "pending",
-      "progress": 0
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-11T11:19:13.082Z",
+      "endedAt": "2026-12-11T11:19:14.787Z"
     },
     {
       "id": "test",
       "title": "E2E Testing",
-      "status": "pending",
-      "progress": 0
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-11T11:19:27.907Z",
+      "endedAt": "2026-12-11T11:27:04.215Z"
     },
     {
       "id": "fix",
       "title": "Fix Issue",
-      "status": "pending",
-      "progress": 0
+      "status": "done",
+      "progress": 100,
+      "endedAt": "2026-12-11T11:27:04.273Z"
     }
   ],
   "outputs": [
@@ -67,9 +73,99 @@
       "title": "Desain UI",
       "url": "design",
       "at": "2026-12-11T10:45:04.953Z"
+    },
+    {
+      "type": "app",
+      "title": "Build android (APK debug)",
+      "url": "app/build/app/outputs/flutter-apk/app-debug.apk",
+      "at": "2026-12-11T11:18:50.644Z"
+    },
+    {
+      "type": "promo",
+      "title": "Flyer A5 (PDF)",
+      "url": "promo/out/flyer-a5.pdf",
+      "at": "2026-12-11T11:19:13.872Z"
+    },
+    {
+      "type": "promo",
+      "title": "Brosur (PDF)",
+      "url": "promo/out/brosur-trifold.pdf",
+      "at": "2026-12-11T11:19:14.445Z"
+    },
+    {
+      "type": "promo",
+      "title": "Post 1080x1080 (PNG)",
+      "url": "promo/out/post-1080.png",
+      "at": "2026-12-11T11:19:14.629Z"
+    },
+    {
+      "type": "report",
+      "title": "Laporan akhir",
+      "url": "docs/STATUS.md",
+      "at": "2026-12-11T11:27:04.333Z"
     }
   ],
-  "tests": [],
-  "issues": [],
-  "updatedAt": "2026-12-11T11:06:48.292Z"
+  "tests": [
+    {
+      "id": "tambah-obat@android",
+      "flow": "tambah-obat",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/tambah-obat.png",
+      "log": ".builder/logs/test-android-tambah-obat.log",
+      "at": "2026-12-11T11:24:55.305Z"
+    },
+    {
+      "id": "tandai-diminum@android",
+      "flow": "tandai-diminum",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/tandai-diminum.png",
+      "log": ".builder/logs/test-android-tandai-diminum.log",
+      "at": "2026-12-11T11:25:17.933Z"
+    },
+    {
+      "id": "batal-reset@android",
+      "flow": "batal-reset",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/batal-reset.png",
+      "log": ".builder/logs/test-android-batal-reset.log",
+      "at": "2026-12-11T11:25:39.879Z"
+    },
+    {
+      "id": "stok-menipis@android",
+      "flow": "stok-menipis",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/stok-menipis.png",
+      "log": ".builder/logs/test-android-stok-menipis.log",
+      "at": "2026-12-11T11:26:28.431Z"
+    },
+    {
+      "id": "riwayat@android",
+      "flow": "riwayat",
+      "platform": "android",
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/riwayat.png",
+      "log": ".builder/logs/test-android-riwayat.log",
+      "at": "2026-12-11T11:26:49.546Z"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-1",
+      "status": "fixed",
+      "flow": "stok-menipis",
+      "title": "Selektor flow diperbaiki (eraseText)",
+      "attempts": [
+        {
+          "n": 1,
+          "result": "pass",
+          "summary": "eraseText sebelum inputText; badge Stok menipis muncul utk stok 7"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-11T11:27:04.334Z"
 }
