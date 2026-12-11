@@ -16,18 +16,11 @@ class LayarObat extends ConsumerStatefulWidget {
 }
 
 class _LayarObatState extends ConsumerState<LayarObat> {
-  String _cari = '';
-
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(mediSafeProvider);
     final ctrl = ref.read(mediSafeProvider.notifier);
     final menipis = ctrl.obatStokMenipis();
-    final daftar = state.obat
-        .where((o) =>
-            _cari.isEmpty ||
-            o.nama.toLowerCase().contains(_cari.toLowerCase()))
-        .toList();
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light
@@ -79,63 +72,7 @@ class _LayarObatState extends ConsumerState<LayarObat> {
                             ],
                           ),
                         ),
-                        GestureDetector(
-                          onTap: () => ctrl.muatDataContoh(),
-                          child: Container(
-                            width: 44,
-                            height: 44,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.white,
-                            ),
-                            alignment: Alignment.center,
-                            child: const Text('⋮',
-                                style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w700,
-                                    color: navy)),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            height: 44,
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            alignment: Alignment.centerLeft,
-                            child: TextField(
-                              onChanged: (v) => setState(() => _cari = v),
-                              style: const TextStyle(
-                                  fontSize: 13, color: Color(0xFF0F1F33)),
-                              decoration: const InputDecoration(
-                                isCollapsed: true,
-                                border: InputBorder.none,
-                                hintText: 'Cari obat...',
-                                hintStyle: TextStyle(
-                                    fontSize: 13, color: Color(0xFF0F1F33)),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Container(
-                          width: 44,
-                          height: 44,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white,
-                          ),
-                          alignment: Alignment.center,
-                          child: const Text('⚙',
-                              style: TextStyle(fontSize: 16, color: navy)),
-                        ),
+                        const SizedBox(width: 44),
                       ],
                     ),
                   ],
@@ -154,32 +91,16 @@ class _LayarObatState extends ConsumerState<LayarObat> {
                     padding: const EdgeInsets.fromLTRB(16, 14, 16, 100),
                     children: [
                       if (state.obat.isEmpty)
-                        Container(
-                          margin: const EdgeInsets.only(bottom: 12),
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: const Color(0xFFEEF2F7)),
-                          ),
-                          child: Column(
-                            children: [
-                              const Text(
-                                'Belum ada obat.\nTekan + Tambah Obat atau muat contoh.',
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 12),
-                              FilledButton(
-                                key: const Key('btn-demo-obat'),
-                                onPressed: () => ctrl.muatDataContoh(),
-                                child: const Text('Muat Data Contoh'),
-                              ),
-                            ],
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 12),
+                          child: Text(
+                            'Belum ada obat.\nTekan + Tambah Obat untuk menambahkan.',
+                            textAlign: TextAlign.center,
                           ),
                         ),
-                      for (var i = 0; i < daftar.length; i++)
+                      for (var i = 0; i < state.obat.length; i++)
                         Builder(builder: (_) {
-                          final o = daftar[i];
+                          final o = state.obat[i];
                           final sisa = sisaHariPenuh(
                               stok: o.stokSaatIni,
                               frekuensi: o.frekuensi,
@@ -314,49 +235,6 @@ class _LayarObatState extends ConsumerState<LayarObat> {
                             ),
                           );
                         }),
-                      // Kartu Tanya Apoteker? (background var(--soft))
-                      Container(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFEAF1F8),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: const Color(0xFFEEF2F7)),
-                        ),
-                        child: Row(
-                          children: [
-                            const Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('Tanya Apoteker?',
-                                      style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w700,
-                                          color: Color(0xFF0F1F33))),
-                                  SizedBox(height: 5),
-                                  Text('Konsultasi aturan minum obat',
-                                      style: TextStyle(
-                                          fontSize: 12,
-                                          color: Color(0xFF7C8AA0))),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              width: 44,
-                              height: 44,
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: navy,
-                              ),
-                              alignment: Alignment.center,
-                              child: const Text('→',
-                                  style: TextStyle(
-                                      fontSize: 16, color: Colors.white)),
-                            ),
-                          ],
-                        ),
-                      ),
                       // Tombol + Tambah Obat full-width pill
                       GestureDetector(
                         key: const Key('btn-tambah-obat'),

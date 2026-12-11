@@ -1,21 +1,41 @@
 appId: com.medisafe.medisafe
 ---
+# Tur 5 layar memakai alur asli (tanpa data contoh): tambah obat nyata via form.
 - launchApp:
     clearState: true
-- tapOn: "Obat"
 - tapOn:
-    text: "Muat Data Contoh"
-- assertVisible: ".*Amoxicillin 500mg.*"
+    text: "Obat"
+- tapOn:
+    text: ".*Tambah Obat.*"
+- tapOn: "Isi Nama obat.*"
+- inputText: "Amoxicillin 500mg"
+- hideKeyboard
+- tapOn: "Isi dosis per minum.*"
+- eraseText: 10
+- inputText: "1"
+- hideKeyboard
+- tapOn: "Isi Stok awal.*"
+- eraseText: 10
+- inputText: "7"
+- hideKeyboard
+- tapOn: "Isi Lama.*"
+- eraseText: 10
+- inputText: "5"
+- hideKeyboard
+- tapOn: "3x"
+- tapOn: "Simpan Obat.*"
+- assertVisible: ".*Stok menipis.*"
+- takeScreenshot: obat
 - tapOn: "Beranda"
 - assertVisible: ".*Jadwal Hari Ini.*"
 - takeScreenshot: home
 - tapOn: "Obat"
-- takeScreenshot: obat
 - tapOn:
     text: ".*Tambah Obat.*"
 - takeScreenshot: obat-form
 - back
 - tapOn: "Jadwal"
 - takeScreenshot: jadwal
+- tapOn: "Beranda"
 - tapOn: "Riwayat"
 - takeScreenshot: riwayat

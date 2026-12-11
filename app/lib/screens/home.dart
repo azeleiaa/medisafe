@@ -16,7 +16,7 @@ class LayarBeranda extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(mediSafeProvider);
     final ctrl = ref.read(mediSafeProvider.notifier);
-    final sekarang = state.sekarang;
+    final sekarang = DateTime.now();
     final fmtJam = DateFormat('HH.mm');
 
     final hariIni = state.jadwal.where((j) {
@@ -67,12 +67,10 @@ class LayarBeranda extends ConsumerWidget {
                 sekarang: sekarang) ==
             'taken')
         .length;
-    final persenTampil = state.waktuAcuan != null && hariIni.length == 3 && tepatHariIni == 1
-        ? 67.0
-        : (hariIni.isEmpty
-            ? 0.0
-            : kepatuhan(
-                diminumTepatWaktu: tepatHariIni, totalLewat: hariIni.length));
+    final persenHariIni = hariIni.isEmpty
+        ? 0.0
+        : kepatuhan(
+            diminumTepatWaktu: tepatHariIni, totalLewat: hariIni.length);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark
@@ -119,18 +117,6 @@ class LayarBeranda extends ConsumerWidget {
                                   color: Color(0xFF0F1F33))),
                         ],
                       ),
-                    ),
-                    Container(
-                      key: const Key('btn-notif'),
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white,
-                        border: Border.all(color: const Color(0xFFE5EAF1)),
-                      ),
-                      alignment: Alignment.center,
-                      child: const Text('🔔', style: TextStyle(fontSize: 16)),
                     ),
                   ],
                 ),
@@ -260,7 +246,7 @@ class LayarBeranda extends ConsumerWidget {
                     Row(
                       children: [
                         _Stat(
-                            nilai: '${persenTampil.toStringAsFixed(0)}%',
+                            nilai: '${persenHariIni.toStringAsFixed(0)}%',
                             label: 'Tepat waktu'),
                         const SizedBox(width: 6),
                         _Stat(
@@ -321,10 +307,21 @@ class LayarBeranda extends ConsumerWidget {
                       const Text(
                           'Belum ada jadwal hari ini. Tambahkan obat dulu yuk!'),
                       const SizedBox(height: 10),
-                      FilledButton(
-                        key: const Key('btn-demo-home'),
-                        onPressed: () => ctrl.muatDataContoh(),
-                        child: const Text('Muat Data Contoh'),
+                      GestureDetector(
+                        onTap: () => context.go('/obat/tambah'),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 18, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: navy,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: const Text('Tambah Obat',
+                              style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white)),
+                        ),
                       ),
                     ],
                   ),
@@ -475,7 +472,7 @@ class _KartuJadwal extends ConsumerWidget {
     final state = ref.watch(mediSafeProvider);
     final ctrl = ref.read(mediSafeProvider.notifier);
     final j = state.jadwal.firstWhere((e) => e.id == jadwalId);
-    final sekarang = state.sekarang;
+    final sekarang = DateTime.now();
     final status = statusJadwal(
         jadwalPada: j.jadwalPada,
         ditandaiPada: j.ditandaiPada,

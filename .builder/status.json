@@ -10,7 +10,7 @@
   "current": {
     "stage": "build",
     "status": "done",
-    "message": "Jadwal+Riwayat disamakan ke desain; 5/5 E2E lolos; tur 5 layar OK"
+    "message": "Fitur non-wajib dihapus; 5/5 E2E + 9 unit/widget lolos"
   },
   "stages": [
     {
@@ -113,25 +113,25 @@
       "status": "pass",
       "screenshot": ".builder/artifacts/test/android/tambah-obat.png",
       "log": ".builder/logs/test-android-tambah-obat.log",
-      "at": "2026-12-11T12:56:30.966Z"
+      "at": "2026-12-11T13:14:50.887Z"
     },
     {
       "id": "tandai-diminum@android",
       "flow": "tandai-diminum",
       "platform": "android",
-      "status": "fail",
-      "screenshot": ".builder/logs/test-android-tandai-diminum.log",
-      "log": "",
-      "at": "2026-12-11T12:56:59.900Z"
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/tandai-diminum.png",
+      "log": ".builder/logs/test-android-tandai-diminum.log",
+      "at": "2026-12-11T13:15:09.055Z"
     },
     {
       "id": "batal-reset@android",
       "flow": "batal-reset",
       "platform": "android",
-      "status": "fail",
-      "screenshot": ".builder/logs/test-android-batal-reset.log",
-      "log": "",
-      "at": "2026-12-11T12:57:29.005Z"
+      "status": "pass",
+      "screenshot": ".builder/artifacts/test/android/batal-reset.png",
+      "log": ".builder/logs/test-android-batal-reset.log",
+      "at": "2026-12-11T13:15:27.028Z"
     },
     {
       "id": "stok-menipis@android",
@@ -140,7 +140,7 @@
       "status": "pass",
       "screenshot": ".builder/artifacts/test/android/stok-menipis.png",
       "log": ".builder/logs/test-android-stok-menipis.log",
-      "at": "2026-12-11T12:58:16.350Z"
+      "at": "2026-12-11T13:16:09.284Z"
     },
     {
       "id": "riwayat@android",
@@ -149,7 +149,7 @@
       "status": "pass",
       "screenshot": ".builder/artifacts/test/android/riwayat.png",
       "log": ".builder/logs/test-android-riwayat.log",
-      "at": "2026-12-11T12:58:37.290Z"
+      "at": "2026-12-11T13:16:29.341Z"
     }
   ],
   "issues": [
@@ -167,5 +167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-11T13:01:08.958Z"
+  "updatedAt": "2026-12-11T13:16:33.640Z"
 }

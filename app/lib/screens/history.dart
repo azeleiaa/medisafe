@@ -18,7 +18,7 @@ class LayarRiwayat extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(mediSafeProvider);
     final ctrl = ref.read(mediSafeProvider.notifier);
-    final sekarang = state.sekarang;
+    final sekarang = DateTime.now();
     final persen = ctrl.kepatuhanKeseluruhan(sekarang);
 
     var jatuh = 0, tepat = 0;
@@ -90,19 +90,7 @@ class LayarRiwayat extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white,
-                        border:
-                            Border.all(color: const Color(0xFFE5EAF1)),
-                      ),
-                      alignment: Alignment.center,
-                      child: const Text('♡',
-                          style: TextStyle(fontSize: 16)),
-                    ),
+                    const SizedBox(width: 44),
                   ],
                 ),
               ),
@@ -279,32 +267,6 @@ class LayarRiwayat extends ConsumerWidget {
                                 color: Color(0xFF7C8AA0))),
                       ),
                   ],
-                ),
-              ),
-              const SizedBox(height: 12),
-              // Tombol Unduh Laporan →
-              GestureDetector(
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text(
-                            'Laporan kepatuhan segera hadir.')),
-                  );
-                },
-                child: Container(
-                  width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 16),
-                  decoration: BoxDecoration(
-                    color: navy,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  alignment: Alignment.center,
-                  child: const Text('Unduh Laporan →',
-                      style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white)),
                 ),
               ),
             ],

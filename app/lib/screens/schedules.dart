@@ -18,19 +18,14 @@ class LayarJadwal extends ConsumerStatefulWidget {
 
 class _JadwalState extends ConsumerState<LayarJadwal> {
   String filter = 'Semua';
-  String _cari = '';
 
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(mediSafeProvider);
     final ctrl = ref.read(mediSafeProvider.notifier);
-    final sekarang = state.sekarang;
+    final sekarang = DateTime.now();
 
     final tampil = state.jadwal.where((j) {
-      if (_cari.isNotEmpty &&
-          !j.namaObat.toLowerCase().contains(_cari.toLowerCase())) {
-        return false;
-      }
       final s = statusJadwal(
           jadwalPada: j.jadwalPada,
           ditandaiPada: j.ditandaiPada,
@@ -94,48 +89,6 @@ class _JadwalState extends ConsumerState<LayarJadwal> {
                       '${state.jadwal.length} jadwal • ${hariUnik.length} hari',
                       style: const TextStyle(
                           fontSize: 12, color: Color(0xFF9FB3C8)),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            height: 44,
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 16),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            alignment: Alignment.centerLeft,
-                            child: TextField(
-                              onChanged: (v) => setState(() => _cari = v),
-                              style: const TextStyle(
-                                  fontSize: 13, color: Color(0xFF0F1F33)),
-                              decoration: const InputDecoration(
-                                isCollapsed: true,
-                                border: InputBorder.none,
-                                hintText: 'Cari jadwal, obat...',
-                                hintStyle: TextStyle(
-                                    fontSize: 13, color: Color(0xFF0F1F33)),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Container(
-                          width: 44,
-                          height: 44,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white,
-                          ),
-                          alignment: Alignment.center,
-                          child: const Text('⚙',
-                              style:
-                                  TextStyle(fontSize: 16, color: navy)),
-                        ),
-                      ],
                     ),
                   ],
                 ),
