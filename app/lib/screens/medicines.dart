@@ -226,9 +226,10 @@ class _LayarObatState extends ConsumerState<LayarObat> {
                                       color: navy,
                                     ),
                                     alignment: Alignment.center,
-                                    child: const Text('→',
-                                        style: TextStyle(
-                                            fontSize: 16, color: Colors.white)),
+                                    child: const Icon(
+                                        Icons.arrow_forward,
+                                        size: 22,
+                                        color: Colors.white),
                                   ),
                                 ),
                               ],

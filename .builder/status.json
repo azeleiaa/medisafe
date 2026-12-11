@@ -10,7 +10,7 @@
   "current": {
     "stage": "build",
     "status": "done",
-    "message": "Perbaiki: tombol kembali tak lagi menutup aplikasi tiba-tiba"
+    "message": "Panah kartu obat diperbesar (ikon 22px)"
   },
   "stages": [
     {
@@ -167,5 +167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-11T13:29:40.309Z"
+  "updatedAt": "2026-12-11T13:35:07.505Z"
 }
