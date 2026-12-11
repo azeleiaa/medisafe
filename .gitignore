@@ -1,0 +1,5 @@
+﻿app/.env
+.builder/artifacts/
+.builder/logs/
+build/
+.dart_tool/

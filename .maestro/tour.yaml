@@ -1,0 +1,14 @@
+appId: com.medisafe.medisafe
+---
+- launchApp:
+    clearState: true
+- takeScreenshot: tour-home
+- tapOn: "Obat"
+- takeScreenshot: tour-obat
+- tapOn: "Tambah Obat"
+- takeScreenshot: tour-obat-form
+- back
+- tapOn: "Jadwal"
+- takeScreenshot: tour-jadwal
+- tapOn: "Riwayat"
+- takeScreenshot: tour-riwayat

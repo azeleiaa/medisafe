@@ -1,0 +1,10 @@
+appId: com.medisafe.medisafe
+---
+- launchApp
+- tapOn:
+    text: "Batal"
+    index: 0
+- assertVisible:
+    text: "Diminum"
+    index: 0
+- takeScreenshot: batal-reset

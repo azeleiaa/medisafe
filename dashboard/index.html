@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediSafe — Builder Dashboard</title>
+<style>
+:root{--bg:#0a0f1c;--panel:#111a2e;--line:#1e2c4d;--txt:#dbe7ff;--dim:#8ba1c7;--acc:#22d3ee;--ok:#22c55e;--warn:#eab308;--err:#ef4444;--run:#3b82f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:20px}h1 span{color:var(--acc)}
+.badge{border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px;color:var(--dim)}
+#conn.ok{color:var(--ok)}#conn.bad{color:var(--err)}
+main{padding:16px 20px;max-width:1280px;margin:0 auto}
+.stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:86px}
+.step .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;background:#555}
+.step[data-st=pending] .dot{background:#555}.step[data-st=running] .dot{background:var(--run);animation:bl 1s infinite alternate}
+.step[data-st=waiting_approval] .dot{background:var(--warn)}.step[data-st=done] .dot{background:var(--ok)}.step[data-st=failed] .dot{background:var(--err)}.step[data-st=skipped] .dot{background:#444}
+@keyframes bl{from{opacity:.4}to{opacity:1}}
+.bar{height:6px;background:#1a2440;border-radius:4px;margin-top:8px}.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.card h2{margin:0 0 8px;font-size:15px;color:var(--acc)}
+#currentMsg{font-size:20px;font-weight:700}
+#gateBanner{display:none;background:#3a2f04;border:1px solid var(--warn);color:#fde68a;border-radius:10px;padding:12px;margin:12px 0}
+.tabs{display:flex;gap:8px;margin:8px 0}.tabs button{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}.tabs button.on{border-color:var(--acc);color:var(--acc)}
+.screenGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.phone{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}.phone iframe{width:390px;height:844px;border:0;transform:scale(.52);transform-origin:top left;margin-bottom:-400px}
+.phone .t{padding:8px;font-size:13px;background:#0d1526}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vs img{width:100%;border-radius:8px;border:1px solid var(--line)}
+#term{background:#05070d;border:1px solid var(--line);border-radius:8px;padding:10px;height:280px;overflow:auto;font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-size:13px}
+.live{display:flex;gap:16px;flex-wrap:wrap}.live img{width:200px;border:3px solid #222;border-radius:22px;background:#000}
+.ev{font-size:12px;border-bottom:1px dashed #1a2440;padding:4px 0}.ev .t{color:var(--dim)}
+a{color:var(--acc)}
+@media(max-width:800px){.stepper{grid-template-columns:repeat(3,1fr)}.vs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>💊 <span id="appName">MediSafe</span> <small style="color:var(--dim)">builder live</small></h1>
+<span class="badge" id="plat">android</span>
+<span class="badge" id="upd">-</span>
+<span class="badge" id="conn">…</span>
+<span class="badge" id="prompt" style="max-width:520px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+</header>
+<main>
+<div class="stepper" id="steps"></div>
+<div id="gateBanner">⏳ <b>Menunggu persetujuan kamu di chat</b> — cek tab Desain / Desain vs Hasil, lalu balas <i>setuju</i> atau minta revisi.</div>
+<div class="card"><h2>AKTIVITAS SEKARANG</h2><div id="currentMsg">memuat…</div><div id="currentLog" style="color:var(--dim);font-size:12px"></div></div>
+<div class="tabs">
+<button data-tab="desain" class="on">Desain</button>
+<button data-tab="vs">Desain vs Hasil</button>
+<button data-tab="live">Live view</button>
+<button data-tab="prd">PRD</button>
+<button data-tab="hasil">Hasil & Promo</button>
+</div>
+<div class="card" id="tab-desain"><h2>TAB DESAIN</h2><div class="screenGrid" id="designGrid"></div></div>
+<div class="card" id="tab-vs" style="display:none"><h2>DESAIN vs HASIL</h2><div id="vsGrid"></div></div>
+<div class="card" id="tab-live" style="display:none"><h2>LIVE VIEW</h2><div class="live" id="liveBox"></div></div>
+<div class="card" id="tab-prd" style="display:none"><h2>PRD</h2><div id="prd"></div></div>
+<div class="card" id="tab-hasil" style="display:none"><h2>HASIL AKHIR & PROMO</h2><div id="outputs"></div><div id="promoPrev"></div></div>
+<div class="card"><h2>LOG TERMINAL <select id="logSel"></select></h2><div id="term">…</div></div>
+<div class="card"><h2>TES E2E</h2><table id="tests"><tr><th>ID</th><th>Flow</th><th>Platform</th><th>Status</th><th>Artefak</th></tr></table></div>
+<div class="card"><h2>ISSUE</h2><div id="issues">-</div></div>
+<div class="card"><h2>COMMITS</h2><div id="git" style="font-size:12px;color:var(--dim)">…</div></div>
+<div class="card"><h2>OUTPUTS</h2><div id="outs"></div></div>
+<div class="card"><h2>TIMELINE</h2><div id="timeline"></div></div>
+</main>
+<script>
+let S=null,EV=[];
+const $=id=>document.getElementById(id);
+function md(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
+ .replace(/^### (.*)/gm,'<h3>$1</h3>').replace(/^## (.*)/gm,'<h2>$1</h2>').replace(/^# (.*)/gm,'<h1>$1</h1>')
+ .replace(/^\- (.*)/gm,'<li>$1</li>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');}
+async function load(){
+ const r=await fetch('/api/status'); const j=await r.json(); S=j.status; EV=j.events||[];
+ $('appName').textContent=S?.app?.name||'MediSafe';
+ $('plat').textContent=(S?.app?.platforms||[]).join('+');
+ $('upd').textContent=S?.updatedAt||'-';
+ $('prompt').textContent=S?.app?.prompt||'';
+ $('prompt').title=S?.app?.prompt||'';
+ $('currentMsg').textContent=S?.current?.message||'-';
+ $('currentLog').textContent=S?.current?.log||'';
+ const st=$('steps'); st.innerHTML='';
+ let gate=false;
+ (S?.stages||[]).forEach(s=>{
+  if(s.status==='waiting_approval')gate=true;
+  const d=document.createElement('div');d.className='step';d.dataset.st=s.status;
+  d.innerHTML=`<div><span class="dot"></span><b>${s.title}</b></div><div style="font-size:12px;color:var(--dim)">${s.status} ${s.progress||0}%</div><div class="bar"><i style="width:${s.progress||0}%"></i></div>`;
+  st.appendChild(d);});
+ $('gateBanner').style.display=gate?'block':'none';
+ // desain
+ try{
+  const idx=await (await fetch('/files/design/index.json')).json();
+  const g=$('designGrid');g.innerHTML='';
+  idx.forEach(s=>{
+   const d=document.createElement('div');d.className='phone';
+   d.innerHTML=`<div class="t">${s.order}. ${s.title}</div><iframe loading="lazy" src="/files/design/screens/${s.id}.html"></iframe>`;
+   d.onclick=()=>window.open(`/files/design/screens/${s.id}.html`,'_blank');g.appendChild(d);});
+  const v=$('vsGrid');v.innerHTML='';
+  idx.forEach(s=>{
+   const row=document.createElement('div');row.className='card';
+   row.innerHTML=`<b>${s.title}</b><div class="vs"><div><div style="font-size:12px;color:var(--dim)">Desain</div><img src="/files/design/png/${s.id}.png" onerror="this.style.display='none'"></div><div><div style="font-size:12px;color:var(--dim)">Hasil Android</div><img src="/files/.builder/artifacts/build/android/${s.id}.png" onerror="this.style.display='none'"></div></div>`;
+   v.appendChild(row);});
+ }catch(e){}
+ // live
+ const lb=$('liveBox');lb.innerHTML='';
+ (S?.app?.platforms||['android']).forEach(p=>{
+  const img=document.createElement('img');img.src=`/files/.builder/artifacts/live/${p}.png?x=${Date.now()}`;img.alt=p;
+  img.onerror=()=>img.style.display='none';lb.appendChild(img);});
+ // prd
+ try{const t=await (await fetch('/files/docs/PRD.md')).text();$('prd').innerHTML=md(t);}catch(e){}
+ // tests
+ const tb=$('tests');tb.innerHTML='<tr><th>ID</th><th>Flow</th><th>Platform</th><th>Status</th><th>Artefak</th></tr>';
+ (S?.tests||[]).forEach(t=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${t.id}</td><td>${t.flow}</td><td>${t.platform}</td><td>${t.status}</td><td><a href="/files/${t.screenshot}" target="_blank">img</a> <a href="/files/${t.log}" target="_blank">log</a></td>`;tb.appendChild(tr);});
+ $('issues').innerHTML=(S?.issues||[]).map(i=>`<div>• <b>${i.id}</b> [${i.status}] ${i.title} <small>(${i.flow}) ${(i.attempts||[]).map(a=>`#${a.n}:${a.result}`).join(' ')}</small></div>`).join('')||'-';
+ $('outs').innerHTML=(S?.outputs||[]).map(o=>`<div>• [${o.type}] <a href="/files/${o.url}" target="_blank">${o.title}</a> <small>${o.at||''}</small></div>`).join('')||'-';
+ $('outputs').innerHTML=$('outs').innerHTML;
+ $('timeline').innerHTML=EV.slice().reverse().map(e=>`<div class="ev"><span class="t">${e.t}</span> <b>[${e.stage}/${e.level}]</b> ${e.msg}</div>`).join('');
+ // logs
+ const logs=['.builder/logs/build-android.log','.builder/logs/test-android.log','.builder/logs/flutter-test.log'];
+ const sel=$('logSel');if(!sel.options.length)logs.forEach(l=>{const o=document.createElement('option');o.value=l;o.textContent=l;sel.appendChild(o);});
+ if(S?.current?.log&&![...sel.options].some(o=>o.value===S.current.log)){const o=document.createElement('option');o.value=S.current.log;o.textContent=S.current.log;sel.appendChild(o);}
+ sel.value=S?.current?.log||sel.value;
+ try{const lg=await (await fetch('/api/log?path='+encodeURIComponent(sel.value)+'&lines=300')).json();$('term').textContent=lg.lines;}catch(e){}
+ try{const g=await (await fetch('/api/git')).json();$('git').innerHTML=(g.commits||[]).slice(0,30).join('<br>');}catch(e){}
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ ['desain','vs','live','prd','hasil'].forEach(t=>$('tab-'+t).style.display=t===b.dataset.tab?'block':'none');});
+$('logSel').onchange=load;
+async function boot(){
+ try{await load();$('conn').textContent='● live';$('conn').className='badge ok';}catch(e){$('conn').textContent='● putus (polling)';$('conn').className='badge bad';}
+ try{
+  const es=new EventSource('/events');
+  es.onopen=()=>{$('conn').textContent='● live';$('conn').className='badge ok';};
+  es.addEventListener('update',()=>load());
+  es.onerror=()=>{$('conn').textContent='● putus (polling)';$('conn').className='badge bad';};
+ }catch(e){}
+ setInterval(async()=>{try{await load();}catch(e){}},3000);
+ setInterval(()=>{document.querySelectorAll('#liveBox img').forEach(i=>{i.src=i.src.split('?')[0]+'?x='+Date.now();});},3000);
+}
+boot();
+</script>
+</body></html>

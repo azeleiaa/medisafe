@@ -1,0 +1,9 @@
+appId: com.medisafe.medisafe
+---
+- launchApp
+- assertVisible: "Jadwal Hari Ini"
+- tapOn:
+    text: "Diminum"
+    index: 0
+- assertVisible: "Tepat Waktu"
+- takeScreenshot: tandai-diminum

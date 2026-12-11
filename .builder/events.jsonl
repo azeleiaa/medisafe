@@ -1,0 +1,26 @@
+{"t":"2026-12-11T10:43:41.383Z","stage":"intake","level":"info","msg":"Project MediSafe dibuat (android)"}
+{"t":"2026-12-11T10:43:41.461Z","stage":"intake","level":"info","msg":"Mulai intake MediSafe"}
+{"t":"2026-12-11T10:44:11.145Z","stage":"intake","level":"info","msg":"Brief selesai - Android, lokal, tanpa login"}
+{"t":"2026-12-11T10:44:11.216Z","stage":"design","level":"info","msg":"Mulai PRD & desain"}
+{"t":"2026-12-11T10:44:57.824Z","stage":"design","level":"info","msg":"Render PNG desain via Chrome headless"}
+{"t":"2026-12-11T10:44:58.170Z","stage":"design","level":"info","msg":"5 layar HTML selesai + PNG"}
+{"t":"2026-12-11T10:45:04.832Z","stage":"design","level":"info","msg":"Hasil baru: PRD"}
+{"t":"2026-12-11T10:45:04.954Z","stage":"design","level":"info","msg":"Hasil baru: Desain UI"}
+{"t":"2026-12-11T10:45:05.035Z","stage":"design","level":"info","msg":"Menunggu persetujuan PRD & desain"}
+{"t":"2026-12-11T10:49:55.040Z","stage":"design","level":"info","msg":"Revisi inspo: navy hero + pill nav + overview"}
+{"t":"2026-12-11T10:49:55.140Z","stage":"design","level":"info","msg":"Revisi inspo selesai - menunggu persetujuan"}
+{"t":"2026-12-11T10:52:42.914Z","stage":"design","level":"info","msg":"Navbar diganti SVG simple + label di bawah ikon"}
+{"t":"2026-12-11T10:52:43.028Z","stage":"design","level":"info","msg":"Navbar SVG selesai - menunggu persetujuan"}
+{"t":"2026-12-11T10:55:01.125Z","stage":"design","level":"info","msg":"Jarak paragraf diperbesar + stat dirapikan"}
+{"t":"2026-12-11T10:55:01.231Z","stage":"design","level":"info","msg":"Spasi paragraf + stat rapi - menunggu persetujuan"}
+{"t":"2026-12-11T10:56:32.044Z","stage":"design","level":"info","msg":"Stat beranda dirapatkan + ilustrasi kepatuhan"}
+{"t":"2026-12-11T10:56:32.149Z","stage":"design","level":"info","msg":"Compact stat + ilustrasi - menunggu persetujuan"}
+{"t":"2026-12-11T10:57:12.711Z","stage":"design","level":"info","msg":"Stat ringkasan dirampingkan"}
+{"t":"2026-12-11T10:57:12.781Z","stage":"design","level":"info","msg":"Stat ramping - menunggu persetujuan"}
+{"t":"2026-12-11T10:58:07.997Z","stage":"design","level":"info","msg":"BR di stat dibuang + vertikal dirapatkan"}
+{"t":"2026-12-11T10:58:08.080Z","stage":"design","level":"info","msg":"Vertikal stat rapat - menunggu persetujuan"}
+{"t":"2026-12-11T10:59:04.915Z","stage":"design","level":"info","msg":"Navy dimudakan #0D1B2E -> #1C3553"}
+{"t":"2026-12-11T10:59:05.037Z","stage":"design","level":"info","msg":"Navy muda - menunggu persetujuan"}
+{"t":"2026-12-11T11:00:00.759Z","stage":"design","level":"info","msg":"Desain disetujui: navbar SVG, spasi, navy muda"}
+{"t":"2026-12-11T11:00:00.828Z","stage":"build","level":"info","msg":"Mulai build - flutter create"}
+{"t":"2026-12-11T11:06:48.291Z","stage":"build","level":"info","msg":"Kode+tes hijau - commit & build APK"}

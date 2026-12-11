@@ -1,0 +1,6 @@
+appId: com.medisafe.medisafe
+---
+- launchApp
+- tapOn: "Riwayat"
+- assertVisible: "Kepatuhan keseluruhan"
+- takeScreenshot: riwayat

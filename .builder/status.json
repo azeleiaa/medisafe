@@ -1,0 +1,75 @@
+{
+  "app": {
+    "name": "MediSafe",
+    "slug": "medisafe",
+    "platforms": [
+      "android"
+    ],
+    "prompt": "Aplikasi Flutter MediSafe untuk pasien atau keluarga mengatur jadwal minum obat dan mencatat kepatuhan. Bahasa Indonesia, data lokal shared_preferences/sqflite."
+  },
+  "current": {
+    "stage": "build",
+    "status": "running",
+    "message": "Kode+tes hijau - commit & build APK"
+  },
+  "stages": [
+    {
+      "id": "intake",
+      "title": "Prompt & Brief",
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-11T10:43:41.460Z",
+      "endedAt": "2026-12-11T10:44:11.144Z"
+    },
+    {
+      "id": "design",
+      "title": "PRD & Desain UI",
+      "status": "done",
+      "progress": 100,
+      "startedAt": "2026-12-11T10:44:11.215Z",
+      "endedAt": "2026-12-11T11:00:00.759Z"
+    },
+    {
+      "id": "build",
+      "title": "Bangun Produk",
+      "status": "running",
+      "progress": 40,
+      "startedAt": "2026-12-11T11:00:00.827Z"
+    },
+    {
+      "id": "promo",
+      "title": "Bahan Promosi",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "test",
+      "title": "E2E Testing",
+      "status": "pending",
+      "progress": 0
+    },
+    {
+      "id": "fix",
+      "title": "Fix Issue",
+      "status": "pending",
+      "progress": 0
+    }
+  ],
+  "outputs": [
+    {
+      "type": "prd",
+      "title": "PRD",
+      "url": "docs/PRD.md",
+      "at": "2026-12-11T10:45:04.826Z"
+    },
+    {
+      "type": "design",
+      "title": "Desain UI",
+      "url": "design",
+      "at": "2026-12-11T10:45:04.953Z"
+    }
+  ],
+  "tests": [],
+  "issues": [],
+  "updatedAt": "2026-12-11T11:06:48.292Z"
+}
