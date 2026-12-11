@@ -58,3 +58,9 @@
 {"t":"2026-12-11T11:27:04.334Z","stage":"fix","level":"info","msg":"Hasil baru: Laporan akhir"}
 {"t":"2026-12-11T11:51:21.687Z","stage":"build","level":"info","msg":"Polish UI selesai: pill nav navy, hero gradasi, hero riwayat + kapsul, AppBar rounded"}
 {"t":"2026-12-11T11:51:21.755Z","stage":"test","level":"info","msg":"Tes riwayat (android): pass"}
+{"t":"2026-12-11T12:09:01.791Z","stage":"test","level":"info","msg":"Tes tambah-obat (android): pass"}
+{"t":"2026-12-11T12:09:22.001Z","stage":"test","level":"info","msg":"Tes tandai-diminum (android): pass"}
+{"t":"2026-12-11T12:09:42.426Z","stage":"test","level":"info","msg":"Tes batal-reset (android): pass"}
+{"t":"2026-12-11T12:10:28.698Z","stage":"test","level":"info","msg":"Tes stok-menipis (android): pass"}
+{"t":"2026-12-11T12:10:49.703Z","stage":"test","level":"info","msg":"Tes riwayat (android): pass"}
+{"t":"2026-12-11T12:10:56.296Z","stage":"build","level":"info","msg":"UI disamakan ke mockup: ikon line, data contoh, chip tepat waktu"}

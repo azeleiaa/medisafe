@@ -86,6 +86,50 @@ class MediSafeController extends Notifier<MediSafeState> {
     await muat();
   }
 
+  /// Isi data contoh untuk mencoba aplikasi / membandingkan tampilan.
+  /// Termasuk menandai 2 jadwal Amoxicillin yang sudah lewat sebagai diminum
+  /// tepat waktu (20 menit setelah jadwal) agar chip & skor terlihat.
+  Future<void> muatDataContoh() async {
+    if (state.obat.isNotEmpty) return;
+    await tambahObat(
+        nama: 'Amoxicillin 500mg',
+        dosis: 1,
+        frekuensi: 3,
+        lamaHari: 5,
+        stok: 7);
+    await tambahObat(
+        nama: 'Paracetamol 500mg',
+        dosis: 1,
+        frekuensi: 2,
+        lamaHari: 3,
+        stok: 10);
+    final amox = state.obat
+        .where((o) => o.nama.startsWith('Amoxicillin'))
+        .toList();
+    if (amox.isEmpty) return;
+    final obatAmox = amox.first;
+    final sekarang = DateTime.now();
+    final lewat = state.jadwal
+        .where((j) =>
+            j.obatId == obatAmox.id && j.jadwalPada.isBefore(sekarang))
+        .toList()
+      ..sort((a, b) => a.jadwalPada.compareTo(b.jadwalPada));
+    var terpakai = 0.0;
+    for (final j in lewat.take(2)) {
+      await BasisData.instance.tandaiJadwal(
+          j.id, j.jadwalPada.add(const Duration(minutes: 20)));
+      terpakai += j.dosis;
+    }
+    if (terpakai > 0) {
+      await BasisData.instance.ubahStok(
+          obatAmox.id,
+          (obatAmox.stokSaatIni - terpakai)
+              .clamp(0, 1e9)
+              .toDouble());
+    }
+    await muat();
+  }
+
   Obat? obatDariId(String id) {
     for (final o in state.obat) {
       if (o.id == id) return o;

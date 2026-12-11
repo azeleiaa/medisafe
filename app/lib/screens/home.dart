@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -18,7 +19,6 @@ class LayarBeranda extends ConsumerWidget {
     final ctrl = ref.read(mediSafeProvider.notifier);
     final sekarang = DateTime.now();
     final fmtJam = DateFormat('HH.mm');
-    final fmtHari = DateFormat('EEEE, d MMM yyyy', 'id');
 
     final hariIni = state.jadwal.where((j) {
       final a = j.jadwalPada;
@@ -31,7 +31,30 @@ class LayarBeranda extends ConsumerWidget {
         .where((j) =>
             j.ditandaiPada == null && !j.jadwalPada.isBefore(sekarang))
         .toList();
+    final jadwalDepan = berikutnya.isEmpty ? null : berikutnya.first;
+    String labelHari(DateTime t) {
+      final hariIni0 = DateTime(sekarang.year, sekarang.month, sekarang.day);
+      final hariT = DateTime(t.year, t.month, t.day);
+      final beda = hariT.difference(hariIni0).inDays;
+      if (beda == 0) return 'Hari ini';
+      if (beda == 1) return 'Besok';
+      return DateFormat('d MMM', 'id').format(t);
+    }
+    final satuanDepan = jadwalDepan == null
+        ? 'tablet'
+        : (ctrl.obatDariId(jadwalDepan.obatId)?.satuanDosis ?? 'tablet');
     final menipis = ctrl.obatStokMenipis();
+    final semuaSisa = state.obat
+        .map((o) => sisaHariPenuh(
+            stok: o.stokSaatIni,
+            frekuensi: o.frekuensi,
+            dosisPerMinum: o.dosisPerMinum))
+        .toList();
+    final minSisa = semuaSisa.isEmpty
+        ? null
+        : semuaSisa.reduce((a, b) => a < b ? a : b);
+    final nilaiStok = minSisa == null ? 'Aman' : '$minSisa hr';
+    final warnStok = minSisa != null && minSisa <= 2;
     final tepatHariIni = hariIni
         .where((j) =>
             statusJadwal(
@@ -44,11 +67,14 @@ class LayarBeranda extends ConsumerWidget {
         ? 0.0
         : kepatuhan(diminumTepatWaktu: tepatHariIni, totalLewat: hariIni.length);
 
-    return Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark
+          .copyWith(statusBarColor: Colors.transparent),
+      child: Scaffold(
       backgroundColor: bgSoft,
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 104),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 104),
           children: [
             // Sapaan
             Row(
@@ -128,13 +154,14 @@ class LayarBeranda extends ConsumerWidget {
                                   fontWeight: FontWeight.w800,
                                   height: 1.3)),
                           Text(
-                              '${berikutnya.first.namaObat} • ${tampilDosis(berikutnya.first.dosis)} tablet',
+                              '${berikutnya.first.namaObat} • ${tampilDosis(berikutnya.first.dosis)} $satuanDepan',
                               style: const TextStyle(
                                   color: Color(0xFFCBD5E1),
                                   fontSize: 12,
                                   height: 1.7)),
-                          const Text('Hari ini, sesudah makan',
-                              style: TextStyle(
+                          Text(
+                              '${labelHari(berikutnya.first.jadwalPada)}, sesudah makan',
+                              style: const TextStyle(
                                   color: Color(0xFFCBD5E1),
                                   fontSize: 12,
                                   height: 1.7)),
@@ -188,7 +215,7 @@ class LayarBeranda extends ConsumerWidget {
                       const Text('Ringkasan Obat',
                           style: TextStyle(fontWeight: FontWeight.w800)),
                       const Spacer(),
-                      Text(fmtHari.format(sekarang),
+                      Text('Minggu ini',
                           style: const TextStyle(
                               color: Colors.grey, fontSize: 11)),
                     ],
@@ -203,10 +230,9 @@ class LayarBeranda extends ConsumerWidget {
                           nilai: '${hariIni.length}',
                           label: 'Jadwal hari ini'),
                       _Stat(
-                          nilai: menipis.isEmpty
-                              ? 'Aman'
-                              : '${menipis.length} obat',
-                          label: 'Sisa stok min.'),
+                          nilai: nilaiStok,
+                          label: 'Sisa stok min.',
+                          warna: warnStok ? const Color(0xFFDC2626) : null),
                     ],
                   ),
                 ],
@@ -218,10 +244,27 @@ class LayarBeranda extends ConsumerWidget {
             const SizedBox(height: 8),
             Row(
               children: [
-                _Aksi('➕', 'Tambah', () => context.go('/obat/tambah')),
-                _Aksi('🗓️', 'Jadwal', () => context.go('/jadwal')),
-                _Aksi('📊', 'Riwayat', () => context.go('/riwayat')),
-                _Aksi('📦', 'Stok', () => context.go('/obat')),
+                Expanded(
+                    child: _Aksi(
+                        Icons.add,
+                        const Color(0xFF0E9384),
+                        'Tambah Obat',
+                        () => context.go('/obat/tambah'))),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: _Aksi(Icons.calendar_month_outlined,
+                        const Color(0xFF2563EB), 'Jadwal',
+                        () => context.go('/jadwal'))),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: _Aksi(Icons.bar_chart,
+                        const Color(0xFF0E9384), 'Riwayat',
+                        () => context.go('/riwayat'))),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: _Aksi(Icons.inventory_2_outlined,
+                        const Color(0xFFB45309), 'Stok',
+                        () => context.go('/obat'))),
               ],
             ),
             const SizedBox(height: 12),
@@ -237,12 +280,24 @@ class LayarBeranda extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: const Color(0xFFE5EAF1)),
                 ),
-                child: const Text(
-                    'Belum ada jadwal hari ini. Tambahkan obat dulu yuk!'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                        'Belum ada jadwal hari ini. Tambahkan obat dulu yuk!'),
+                    const SizedBox(height: 10),
+                    FilledButton(
+                      key: const Key('btn-demo-home'),
+                      onPressed: () => ctrl.muatDataContoh(),
+                      child: const Text('Muat Data Contoh'),
+                    ),
+                  ],
+                ),
               ),
             for (final j in hariIni) _KartuJadwal(jadwalId: j.id),
           ],
         ),
+      ),
       ),
     );
   }
@@ -251,14 +306,18 @@ class LayarBeranda extends ConsumerWidget {
 class _Stat extends StatelessWidget {
   final String nilai;
   final String label;
-  const _Stat({required this.nilai, required this.label});
+  final Color? warna;
+  const _Stat({required this.nilai, required this.label, this.warna});
   @override
   Widget build(BuildContext context) => Expanded(
         child: Column(
           children: [
             Text(nilai,
-                style: const TextStyle(
-                    fontSize: 15, fontWeight: FontWeight.bold, height: 1.2)),
+                style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    height: 1.2,
+                    color: warna)),
             const SizedBox(height: 2),
             Text(label,
                 style: const TextStyle(
@@ -269,29 +328,32 @@ class _Stat extends StatelessWidget {
 }
 
 class _Aksi extends StatelessWidget {
-  final String ikon;
+  final IconData ikon;
+  final Color warna;
   final String label;
   final VoidCallback onTap;
-  const _Aksi(this.ikon, this.label, this.onTap);
+  const _Aksi(this.ikon, this.warna, this.label, this.onTap);
   @override
-  Widget build(BuildContext context) => Expanded(
-        child: GestureDetector(
-          onTap: onTap,
-          child: Container(
-            margin: const EdgeInsets.only(right: 8),
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0xFFE5EAF1)),
-            ),
-            child: Column(
-              children: [
-                Text(ikon, style: const TextStyle(fontSize: 20)),
-                const SizedBox(height: 2),
-                Text(label, style: const TextStyle(fontSize: 10)),
-              ],
-            ),
+  Widget build(BuildContext context) => GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: const Color(0xFFE5EAF1)),
+          ),
+          child: Column(
+            children: [
+              Icon(ikon, size: 22, color: warna),
+              const SizedBox(height: 5),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label,
+                    maxLines: 1,
+                    style: const TextStyle(fontSize: 9.5)),
+              ),
+            ],
           ),
         ),
       );
@@ -312,6 +374,8 @@ class _KartuJadwal extends ConsumerWidget {
         ditandaiPada: j.ditandaiPada,
         sekarang: sekarang);
     final sudah = j.ditandaiPada != null;
+    final satuan =
+        ctrl.obatDariId(j.obatId)?.satuanDosis ?? 'tablet';
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
@@ -332,7 +396,7 @@ class _KartuJadwal extends ConsumerWidget {
               children: [
                 Text(j.namaObat,
                     style: const TextStyle(fontWeight: FontWeight.w600)),
-                Text('${tampilDosis(j.dosis)} diminum',
+                Text('${tampilDosis(j.dosis)} $satuan',
                     style:
                         const TextStyle(fontSize: 12, color: Colors.grey)),
                 const SizedBox(height: 4),

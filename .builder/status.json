@@ -10,7 +10,7 @@
   "current": {
     "stage": "build",
     "status": "done",
-    "message": "Polish UI selesai: pill nav navy, hero gradasi, hero riwayat + kapsul, AppBar rounded"
+    "message": "UI disamakan ke mockup: ikon line, data contoh, chip tepat waktu"
   },
   "stages": [
     {
@@ -111,45 +111,45 @@
       "flow": "tambah-obat",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/artifacts/test/android/tambah-obat.png",
-      "log": ".builder/logs/test-android-tambah-obat.log",
-      "at": "2026-12-11T11:24:55.305Z"
+      "screenshot": ".builder/logs/test-android-tambah-obat.log",
+      "log": "",
+      "at": "2026-12-11T12:09:01.785Z"
     },
     {
       "id": "tandai-diminum@android",
       "flow": "tandai-diminum",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/artifacts/test/android/tandai-diminum.png",
-      "log": ".builder/logs/test-android-tandai-diminum.log",
-      "at": "2026-12-11T11:25:17.933Z"
+      "screenshot": ".builder/logs/test-android-tandai-diminum.log",
+      "log": "",
+      "at": "2026-12-11T12:09:22.000Z"
     },
     {
       "id": "batal-reset@android",
       "flow": "batal-reset",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/artifacts/test/android/batal-reset.png",
-      "log": ".builder/logs/test-android-batal-reset.log",
-      "at": "2026-12-11T11:25:39.879Z"
+      "screenshot": ".builder/logs/test-android-batal-reset.log",
+      "log": "",
+      "at": "2026-12-11T12:09:42.425Z"
     },
     {
       "id": "stok-menipis@android",
       "flow": "stok-menipis",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/artifacts/test/android/stok-menipis.png",
-      "log": ".builder/logs/test-android-stok-menipis.log",
-      "at": "2026-12-11T11:26:28.431Z"
+      "screenshot": ".builder/logs/test-android-stok-menipis.log",
+      "log": "",
+      "at": "2026-12-11T12:10:28.697Z"
     },
     {
       "id": "riwayat@android",
       "flow": "riwayat",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/artifacts/test/android/riwayat.png",
-      "log": ".builder/logs/test-android-riwayat.log",
-      "at": "2026-12-11T11:51:21.754Z"
+      "screenshot": ".builder/logs/test-android-riwayat.log",
+      "log": "",
+      "at": "2026-12-11T12:10:49.702Z"
     }
   ],
   "issues": [
@@ -167,5 +167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-11T11:51:21.755Z"
+  "updatedAt": "2026-12-11T12:10:56.298Z"
 }

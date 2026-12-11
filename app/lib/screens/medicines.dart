@@ -16,9 +16,21 @@ class LayarObat extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Daftar Obat')),
       body: state.obat.isEmpty
-          ? const Center(
-              child: Text('Belum ada obat.\nTekan + untuk menambahkan.',
-                  textAlign: TextAlign.center),
+          ? Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                      'Belum ada obat.\nTekan + untuk menambahkan.',
+                      textAlign: TextAlign.center),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                    key: const Key('btn-demo-obat'),
+                    onPressed: () => ctrl.muatDataContoh(),
+                    child: const Text('Muat Data Contoh'),
+                  ),
+                ],
+              ),
             )
           : ListView.builder(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 104),

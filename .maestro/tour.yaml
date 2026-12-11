@@ -2,18 +2,20 @@ appId: com.medisafe.medisafe
 ---
 - launchApp:
     clearState: true
+- tapOn: "Obat"
+- tapOn:
+    text: "Muat Data Contoh"
+- assertVisible: ".*Amoxicillin 500mg.*"
+- tapOn: "Beranda"
 - assertVisible: ".*Jadwal Hari Ini.*"
 - takeScreenshot: home
-- tapOn:
-    text: "Obat"
+- tapOn: "Obat"
 - takeScreenshot: obat
 - tapOn:
     text: ".*Tambah Obat.*"
 - takeScreenshot: obat-form
 - back
-- tapOn:
-    text: "Jadwal"
+- tapOn: "Jadwal"
 - takeScreenshot: jadwal
-- tapOn:
-    text: "Riwayat"
+- tapOn: "Riwayat"
 - takeScreenshot: riwayat
