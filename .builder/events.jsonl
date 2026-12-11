@@ -96,3 +96,9 @@
 {"t":"2026-12-11T13:16:09.285Z","stage":"test","level":"info","msg":"Tes stok-menipis (android): pass"}
 {"t":"2026-12-11T13:16:29.342Z","stage":"test","level":"info","msg":"Tes riwayat (android): pass"}
 {"t":"2026-12-11T13:16:33.639Z","stage":"build","level":"info","msg":"Fitur non-wajib dihapus; 5/5 E2E + 9 unit/widget lolos"}
+{"t":"2026-12-11T13:29:40.039Z","stage":"test","level":"info","msg":"Tes tambah-obat (android): pass"}
+{"t":"2026-12-11T13:29:40.093Z","stage":"test","level":"info","msg":"Tes tandai-diminum (android): pass"}
+{"t":"2026-12-11T13:29:40.147Z","stage":"test","level":"info","msg":"Tes batal-reset (android): pass"}
+{"t":"2026-12-11T13:29:40.201Z","stage":"test","level":"info","msg":"Tes stok-menipis (android): pass"}
+{"t":"2026-12-11T13:29:40.257Z","stage":"test","level":"info","msg":"Tes riwayat (android): pass"}
+{"t":"2026-12-11T13:29:40.308Z","stage":"build","level":"info","msg":"Perbaiki: tombol kembali tak lagi menutup aplikasi tiba-tiba"}

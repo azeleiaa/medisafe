@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -19,16 +20,53 @@ Future<void> main() async {
   runApp(const ProviderScope(child: MediSafeApp()));
 }
 
+/// Waktu tekan tombol kembali terakhir (untuk konfirmasi keluar ganda).
+DateTime? _terakhirTekanKembali;
+
 final _router = GoRouter(
   initialLocation: '/home',
   routes: [
     StatefulShellRoute.indexedStack(
-      builder: (context, state, nav) => Scaffold(
-        backgroundColor: bgSoft,
-        extendBody: true,
-        body: nav,
-        bottomNavigationBar: _PillNav(nav: nav),
-      ),
+      builder: (context, state, nav) {
+        // Hanya intersepsi back di root tiap tab. Rute dalam (mis. form
+        // tambah obat) dan dialog tetap memakai perilaku kembali normal.
+        final diRootTab = state.uri.path == '/home' ||
+            state.uri.path == '/obat' ||
+            state.uri.path == '/jadwal' ||
+            state.uri.path == '/riwayat';
+        return PopScope(
+          canPop: !diRootTab,
+          onPopInvokedWithResult: (didPop, result) async {
+            if (didPop) return;
+            if (nav.currentIndex != 0) {
+              // Dari tab lain -> kembali ke Beranda, bukan keluar aplikasi.
+              nav.goBranch(0);
+            } else {
+              // Di Beranda -> tekan 2x untuk keluar.
+              final kini = DateTime.now();
+              if (_terakhirTekanKembali == null ||
+                  kini.difference(_terakhirTekanKembali!) >
+                      const Duration(seconds: 2)) {
+                _terakhirTekanKembali = kini;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Tekan sekali lagi untuk keluar'),
+                    duration: Duration(seconds: 2),
+                  ),
+                );
+              } else {
+                SystemNavigator.pop();
+              }
+            }
+          },
+          child: Scaffold(
+            backgroundColor: bgSoft,
+            extendBody: true,
+            body: nav,
+            bottomNavigationBar: _PillNav(nav: nav),
+          ),
+        );
+      },
       branches: [
         StatefulShellBranch(routes: [
           GoRoute(
