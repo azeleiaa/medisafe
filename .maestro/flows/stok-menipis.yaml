@@ -6,18 +6,18 @@ appId: com.medisafe.medisafe
     text: "Obat"
 - tapOn:
     text: ".*Tambah Obat.*"
-- tapOn: "Nama obat.*"
+- tapOn: "Isi Nama obat.*"
 - inputText: "Uji Stok Tujuh"
 - hideKeyboard
-- tapOn: "Stok awal"
+- tapOn: "Isi Stok awal.*"
 - eraseText: 10
 - inputText: "7"
 - hideKeyboard
-- tapOn: "Lama pengobatan.*"
+- tapOn: "Isi Lama.*"
 - eraseText: 10
 - inputText: "5"
 - hideKeyboard
 - tapOn: "3x"
-- tapOn: "Simpan Obat"
+- tapOn: "Simpan Obat.*"
 - assertVisible: ".*Stok menipis.*"
 - takeScreenshot: stok-menipis

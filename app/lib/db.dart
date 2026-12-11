@@ -59,7 +59,7 @@ CREATE TABLE jadwal(
   Future<List<Obat>> daftarObat() async {
     final d = await db;
     final rows =
-        await d.query('obat', orderBy: 'dibuatPada DESC');
+        await d.query('obat', orderBy: 'dibuatPada ASC');
     return rows.map(Obat.fromMap).toList();
   }
 

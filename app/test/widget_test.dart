@@ -37,6 +37,9 @@ void main() {
     expect(find.byKey(const Key('field-nama')), findsOneWidget);
     expect(find.byKey(const Key('field-dosis')), findsOneWidget);
     expect(find.byKey(const Key('btn-simpan-obat')), findsOneWidget);
+    // Form lebih panjang dari layar -> scroll ke tombol dulu
+    await t.ensureVisible(find.byKey(const Key('btn-simpan-obat')));
+    await t.pumpAndSettle();
     // Simpan tanpa nama -> error tampil
     await t.tap(find.byKey(const Key('btn-simpan-obat')));
     await t.pumpAndSettle();

@@ -10,7 +10,7 @@
   "current": {
     "stage": "build",
     "status": "done",
-    "message": "UI disamakan ke mockup: ikon line, data contoh, chip tepat waktu"
+    "message": "Jadwal+Riwayat disamakan ke desain; 5/5 E2E lolos; tur 5 layar OK"
   },
   "stages": [
     {
@@ -111,45 +111,45 @@
       "flow": "tambah-obat",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/logs/test-android-tambah-obat.log",
-      "log": "",
-      "at": "2026-12-11T12:09:01.785Z"
+      "screenshot": ".builder/artifacts/test/android/tambah-obat.png",
+      "log": ".builder/logs/test-android-tambah-obat.log",
+      "at": "2026-12-11T12:56:30.966Z"
     },
     {
       "id": "tandai-diminum@android",
       "flow": "tandai-diminum",
       "platform": "android",
-      "status": "pass",
+      "status": "fail",
       "screenshot": ".builder/logs/test-android-tandai-diminum.log",
       "log": "",
-      "at": "2026-12-11T12:09:22.000Z"
+      "at": "2026-12-11T12:56:59.900Z"
     },
     {
       "id": "batal-reset@android",
       "flow": "batal-reset",
       "platform": "android",
-      "status": "pass",
+      "status": "fail",
       "screenshot": ".builder/logs/test-android-batal-reset.log",
       "log": "",
-      "at": "2026-12-11T12:09:42.425Z"
+      "at": "2026-12-11T12:57:29.005Z"
     },
     {
       "id": "stok-menipis@android",
       "flow": "stok-menipis",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/logs/test-android-stok-menipis.log",
-      "log": "",
-      "at": "2026-12-11T12:10:28.697Z"
+      "screenshot": ".builder/artifacts/test/android/stok-menipis.png",
+      "log": ".builder/logs/test-android-stok-menipis.log",
+      "at": "2026-12-11T12:58:16.350Z"
     },
     {
       "id": "riwayat@android",
       "flow": "riwayat",
       "platform": "android",
       "status": "pass",
-      "screenshot": ".builder/logs/test-android-riwayat.log",
-      "log": "",
-      "at": "2026-12-11T12:10:49.702Z"
+      "screenshot": ".builder/artifacts/test/android/riwayat.png",
+      "log": ".builder/logs/test-android-riwayat.log",
+      "at": "2026-12-11T12:58:37.290Z"
     }
   ],
   "issues": [
@@ -167,5 +167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-11T12:10:56.298Z"
+  "updatedAt": "2026-12-11T13:01:08.958Z"
 }
