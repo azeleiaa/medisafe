@@ -171,64 +171,14 @@ class _KartuObat extends ConsumerWidget {
       .join(' · ');
 
   Future<void> _dialogTambahStok(BuildContext context, WidgetRef ref) async {
-    final input = TextEditingController(text: '10');
     final hasil = await showDialog<double>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Tambah Stok'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '${obat.nama} · stok saat ini ${tampilDosis(obat.stokSaatIni)} ${obat.satuanDosis}',
-              style: const TextStyle(fontSize: 12.5, color: inkSoft),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('field-tambah-stok'),
-              controller: input,
-              autofocus: true,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
-              style: const TextStyle(fontSize: 14, color: ink),
-              decoration: InputDecoration(
-                labelText: 'Jumlah tambahan (${obat.satuanDosis})',
-                filled: true,
-                fillColor: Colors.white,
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 12, vertical: 12),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: line),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: teal, width: 1.4),
-                ),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal'),
-          ),
-          TextButton(
-            key: const Key('btn-konfirmasi-tambah-stok'),
-            onPressed: () {
-              final v =
-                  double.tryParse(input.text.replaceAll(',', '.'));
-              if (v != null && v > 0) Navigator.pop(ctx, v);
-            },
-            child: const Text('Tambahkan'),
-          ),
-        ],
+      builder: (_) => _DialogTambahStok(
+        nama: obat.nama,
+        stokSaatIni: obat.stokSaatIni,
+        satuan: obat.satuanDosis,
       ),
     );
-    input.dispose();
     if (hasil != null) {
       await ref.read(mediSafeProvider.notifier).tambahStok(obat.id, hasil);
     }
@@ -405,6 +355,86 @@ class _TombolKartu extends StatelessWidget {
             ),
           ),
         ),
+      );
+}
+
+/// Dialog Tambah Stok; controller dimiliki state agar dibuang setelah
+/// route dialog benar-benar di-unmount (bukan segera setelah pop).
+class _DialogTambahStok extends StatefulWidget {
+  final String nama;
+  final double stokSaatIni;
+  final String satuan;
+  const _DialogTambahStok({
+    required this.nama,
+    required this.stokSaatIni,
+    required this.satuan,
+  });
+
+  @override
+  State<_DialogTambahStok> createState() => _DialogTambahStokState();
+}
+
+class _DialogTambahStokState extends State<_DialogTambahStok> {
+  final _input = TextEditingController(text: '10');
+
+  @override
+  void dispose() {
+    _input.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        title: const Text('Tambah Stok'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${widget.nama} · stok saat ini ${tampilDosis(widget.stokSaatIni)} ${widget.satuan}',
+              style: const TextStyle(fontSize: 12.5, color: inkSoft),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              key: const Key('field-tambah-stok'),
+              controller: _input,
+              autofocus: true,
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
+              style: const TextStyle(fontSize: 14, color: ink),
+              decoration: InputDecoration(
+                labelText: 'Jumlah tambahan (${widget.satuan})',
+                filled: true,
+                fillColor: Colors.white,
+                isDense: true,
+                contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12, vertical: 12),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: line),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: teal, width: 1.4),
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            key: const Key('btn-konfirmasi-tambah-stok'),
+            onPressed: () {
+              final v = double.tryParse(_input.text.replaceAll(',', '.'));
+              if (v != null && v > 0) Navigator.pop(context, v);
+            },
+            child: const Text('Tambahkan'),
+          ),
+        ],
       );
 }
 

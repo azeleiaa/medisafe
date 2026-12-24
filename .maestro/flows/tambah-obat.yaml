@@ -21,4 +21,12 @@ appId: com.medisafe.medisafe
 - hideKeyboard
 - tapOn: "Simpan Obat"
 - assertVisible: ".*Paracetamol 500mg.*"
+# Regresi: dialog Tambah Stok tidak boleh crash saat ditutup.
+- tapOn:
+    text: "Tambah Stok"
+    index: 0
+- assertVisible: ".*Tambahkan.*"
+- tapOn: "Tambahkan"
+- assertVisible: ".*Daftar Obat.*"
+- assertVisible: ".*Paracetamol 500mg.*"
 - takeScreenshot: tambah-obat

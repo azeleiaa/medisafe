@@ -8,9 +8,9 @@
     "prompt": "Aplikasi Flutter MediSafe untuk pasien atau keluarga mengatur jadwal minum obat dan mencatat kepatuhan. Bahasa Indonesia, data lokal shared_preferences/sqflite."
   },
   "current": {
-    "stage": "build",
+    "stage": "fix",
     "status": "done",
-    "message": "Redesign 3 tab (Jadwal, Obat, Riwayat) sesuai 4 mockup PNG baru; 9 tes + 5/5 E2E lolos"
+    "message": "Perbaiki crash assertion saat dialog Tambah Stok ditutup (controller TextField dipindah ke State dialog); 9 tes + 5/5 E2E lolos"
   },
   "stages": [
     {
@@ -167,5 +167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-24T15:53:16.823Z"
+  "updatedAt": "2026-12-24T16:18:13.409Z"
 }
