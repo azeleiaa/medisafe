@@ -24,7 +24,8 @@ Flutter 3.50.3, Android emulator Medium_Phone_API_37.0 (emulator-5554), Maestro 
 
 ## Tes
 - `flutter test`: 9/9 (6 logika: 15 jadwal, jam otomatis, 14.30 vs 15.30, stok 7 vs 9, kepatuhan 80% + 3 widget untuk 3 tab & validasi form).
-- Maestro android (desain baru): tambah-obat ✅, tandai-diminum ✅, batal-reset ✅, stok-menipis ✅, riwayat ✅ + tur 4 layar ✅.
+- Maestro android (desain baru): tambah-obat ✅ (termasuk dialog Tambah Stok), tandai-diminum ✅, batal-reset ✅, stok-menipis ✅, riwayat ✅ + tur 4 layar ✅.
+- Perbaikan: crash assertion `_dependents.isEmpty` setelah konfirmasi dialog Tambah Stok — controller TextField dialog dipindah ke State milik dialog agar dibuang setelah route benar-benar unmount.
 
 ## Cara menjalankan
 1. `cd app && flutter pub get && flutter run` (atau `flutter build apk --debug`, install APK).
