@@ -10,7 +10,7 @@
   "current": {
     "stage": "build",
     "status": "done",
-    "message": "Panah kartu obat diperbesar (ikon 22px)"
+    "message": "Redesign 3 tab (Jadwal, Obat, Riwayat) sesuai 4 mockup PNG baru; 9 tes + 5/5 E2E lolos"
   },
   "stages": [
     {
@@ -167,5 +167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-11T13:35:07.505Z"
+  "updatedAt": "2026-12-24T15:53:16.823Z"
 }

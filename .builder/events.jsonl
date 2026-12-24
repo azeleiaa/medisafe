@@ -103,3 +103,4 @@
 {"t":"2026-12-11T13:29:40.257Z","stage":"test","level":"info","msg":"Tes riwayat (android): pass"}
 {"t":"2026-12-11T13:29:40.308Z","stage":"build","level":"info","msg":"Perbaiki: tombol kembali tak lagi menutup aplikasi tiba-tiba"}
 {"t":"2026-12-11T13:35:07.499Z","stage":"build","level":"info","msg":"Panah kartu obat diperbesar (ikon 22px)"}
+{"t":"2026-12-24T15:53:16.821Z","stage":"build","level":"info","msg":"Redesign 3 tab (Jadwal, Obat, Riwayat) sesuai 4 mockup PNG baru; 9 tes + 5/5 E2E lolos"}
