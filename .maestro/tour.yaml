@@ -1,41 +1,38 @@
 appId: com.medisafe.medisafe
 ---
-# Tur 5 layar memakai alur asli (tanpa data contoh): tambah obat nyata via form.
+# Tur 4 layar desain baru memakai alur asli: tambah 2 obat via form.
 - launchApp:
     clearState: true
-- tapOn:
-    text: "Obat"
-- tapOn:
-    text: ".*Tambah Obat.*"
-- tapOn: "Isi Nama obat.*"
-- inputText: "Amoxicillin 500mg"
+- tapOn: "Tambah Obat"
+- tapOn: "Isi Nama Obat.*"
+- inputText: "Paracetamol 500mg"
 - hideKeyboard
-- tapOn: "Isi dosis per minum.*"
-- eraseText: 10
-- inputText: "1"
-- hideKeyboard
-- tapOn: "Isi Stok awal.*"
-- eraseText: 10
-- inputText: "7"
-- hideKeyboard
-- tapOn: "Isi Lama.*"
+- tapOn: "Isi Lama Pengobatan.*"
 - eraseText: 10
 - inputText: "5"
 - hideKeyboard
-- tapOn: "3x"
-- tapOn: "Simpan Obat.*"
-- assertVisible: ".*Stok menipis.*"
+- tapOn: "Isi Jumlah Stok Awal.*"
+- eraseText: 10
+- inputText: "7"
+- hideKeyboard
+- tapOn: "3x Sehari"
+- assertVisible: ".*Peringatan aktif: stok cukup 2 hari.*"
+- takeScreenshot: obat-form
+- tapOn: "Simpan Obat"
+- assertVisible: ".*Paracetamol 500mg.*"
+- assertVisible: ".*Stok Hampir Habis.*"
 - takeScreenshot: obat
-- tapOn: "Beranda"
+- tapOn: "Tambah Obat"
+- tapOn: "Isi Nama Obat.*"
+- inputText: "Vitamin C"
+- hideKeyboard
+- tapOn: "1x Sehari"
+- tapOn: "Simpan Obat"
+- assertVisible: ".*Vitamin C.*"
+- tapOn: "Jadwal"
 - assertVisible: ".*Jadwal Hari Ini.*"
 - takeScreenshot: home
-- tapOn: "Obat"
-- tapOn:
-    text: ".*Tambah Obat.*"
-- takeScreenshot: obat-form
-- back
-- tapOn: "Jadwal"
 - takeScreenshot: jadwal
-- tapOn: "Beranda"
 - tapOn: "Riwayat"
+- assertVisible: ".*Tingkat Kepatuhan.*"
 - takeScreenshot: riwayat

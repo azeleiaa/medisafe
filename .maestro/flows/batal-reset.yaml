@@ -2,9 +2,9 @@ appId: com.medisafe.medisafe
 ---
 - launchApp
 - tapOn:
-    text: "Batal"
+    text: ".*(Tepat Waktu|Ditandai).*"
     index: 0
-- assertVisible:
-    text: "Diminum"
-    index: 0
+- assertVisible: "Batalkan tandai.*"
+- tapOn: "Batalkan Tandai"
+- assertVisible: ".*(Diminum|Terlewat).*"
 - takeScreenshot: batal-reset

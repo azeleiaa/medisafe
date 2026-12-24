@@ -13,6 +13,7 @@ class Obat {
   final double stokAwal;
   final double stokSaatIni;
   final DateTime dibuatPada;
+  final bool pengingat;
 
   Obat({
     String? id,
@@ -24,11 +25,17 @@ class Obat {
     required this.stokAwal,
     double? stokSaatIni,
     DateTime? dibuatPada,
+    this.pengingat = true,
   })  : id = id ?? _uuid.v4(),
         stokSaatIni = stokSaatIni ?? stokAwal,
         dibuatPada = dibuatPada ?? DateTime.now();
 
-  Obat copyWith({double? stokSaatIni, String? nama}) => Obat(
+  Obat copyWith({
+    double? stokSaatIni,
+    String? nama,
+    bool? pengingat,
+  }) =>
+      Obat(
         id: id,
         nama: nama ?? this.nama,
         dosisPerMinum: dosisPerMinum,
@@ -38,6 +45,7 @@ class Obat {
         stokAwal: stokAwal,
         stokSaatIni: stokSaatIni ?? this.stokSaatIni,
         dibuatPada: dibuatPada,
+        pengingat: pengingat ?? this.pengingat,
       );
 
   Map<String, Object?> toMap() => {
@@ -50,6 +58,7 @@ class Obat {
         'stokAwal': stokAwal,
         'stokSaatIni': stokSaatIni,
         'dibuatPada': dibuatPada.toIso8601String(),
+        'pengingat': pengingat ? 1 : 0,
       };
 
   factory Obat.fromMap(Map<String, Object?> m) => Obat(
@@ -62,6 +71,9 @@ class Obat {
         stokAwal: (m['stokAwal'] as num).toDouble(),
         stokSaatIni: (m['stokSaatIni'] as num).toDouble(),
         dibuatPada: DateTime.parse(m['dibuatPada'] as String),
+        pengingat: m['pengingat'] == null
+            ? true
+            : (m['pengingat'] as num).toInt() == 1,
       );
 }
 

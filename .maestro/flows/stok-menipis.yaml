@@ -2,22 +2,15 @@ appId: com.medisafe.medisafe
 ---
 - launchApp:
     clearState: true
-- tapOn:
-    text: "Obat"
-- tapOn:
-    text: ".*Tambah Obat.*"
-- tapOn: "Isi Nama obat.*"
+- tapOn: "Tambah Obat"
+- tapOn: "Isi Nama Obat.*"
 - inputText: "Uji Stok Tujuh"
 - hideKeyboard
-- tapOn: "Isi Stok awal.*"
+- tapOn: "Isi Jumlah Stok Awal.*"
 - eraseText: 10
 - inputText: "7"
 - hideKeyboard
-- tapOn: "Isi Lama.*"
-- eraseText: 10
-- inputText: "5"
-- hideKeyboard
-- tapOn: "3x"
-- tapOn: "Simpan Obat.*"
-- assertVisible: ".*Stok menipis.*"
+- tapOn: "3x Sehari"
+- tapOn: "Simpan Obat"
+- assertVisible: ".*Stok Hampir Habis.*"
 - takeScreenshot: stok-menipis

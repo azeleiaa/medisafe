@@ -43,6 +43,15 @@ class MediSafeController extends Notifier<MediSafeState> {
     return '';
   }
 
+  int _idNotif(Jadwal j) => j.id.hashCode & 0x7fffffff;
+
+  Future<void> _jadwalkanNotif(Jadwal j, Obat o) => Notifikasi.instance.jadwalkan(
+        id: _idNotif(j),
+        judul: 'Waktunya minum obat 💊',
+        isi: '${o.nama}, ${tampilDosis(o.dosisPerMinum)} ${o.satuanDosis}',
+        pada: j.jadwalPada,
+      );
+
   /// Simpan obat baru + generate seluruh jadwal + (best-effort) notifikasi.
   /// Aturan: total jadwal = frekuensi x lama hari; jam 1x=[08.00],
   /// 2x=[08.00, 20.00], 3x=[07.00, 13.00, 19.00].
@@ -53,6 +62,7 @@ class MediSafeController extends Notifier<MediSafeState> {
     required int frekuensi,
     required int lamaHari,
     required double stok,
+    bool pengingat = true,
   }) async {
     final err = validasi(
         nama: nama,
@@ -69,6 +79,7 @@ class MediSafeController extends Notifier<MediSafeState> {
       lamaHari: lamaHari,
       stokAwal: stok,
       dibuatPada: DateTime.now(),
+      pengingat: pengingat,
     );
     final waktu = generateJadwal(
         frekuensi: frekuensi,
@@ -80,21 +91,109 @@ class MediSafeController extends Notifier<MediSafeState> {
         .toList();
     await BasisData.instance.simpanObat(obat);
     await BasisData.instance.simpanBanyakJadwal(list);
-    for (var i = 0; i < list.length; i++) {
-      await Notifikasi.instance.jadwalkan(
-        id: list[i].id.hashCode & 0x7fffffff,
-        judul: 'Waktunya minum obat 💊',
-        isi: '${obat.nama}, ${tampilDosis(dosis)} ${obat.satuanDosis}',
-        pada: list[i].jadwalPada,
-      );
+    if (pengingat) {
+      for (final j in list) {
+        await _jadwalkanNotif(j, obat);
+      }
     }
     await muat();
     return '';
   }
 
+  /// Ubah data obat. Jadwal yang sudah lewat/tertandai dipertahankan sebagai
+  /// riwayat; jadwal mendatang yang belum ditandai dibuat ulang sesuai
+  /// frekuensi & lama pengobatan baru (dihitung dari tanggal mulai obat).
+  Future<String> ubahObat({
+    required String id,
+    required String nama,
+    required double dosis,
+    String satuan = 'tablet',
+    required int frekuensi,
+    required int lamaHari,
+    required double stok,
+    bool pengingat = true,
+  }) async {
+    final err = validasi(
+        nama: nama,
+        dosis: dosis,
+        frekuensi: frekuensi,
+        lamaHari: lamaHari,
+        stok: stok);
+    if (err.isNotEmpty) return err;
+    final lama = obatDariId(id);
+    if (lama == null) return 'Obat tidak ditemukan';
+    final sekarang = DateTime.now();
+    final baru = Obat(
+      id: id,
+      nama: nama.trim(),
+      dosisPerMinum: dosis,
+      satuanDosis: satuan,
+      frekuensi: frekuensi,
+      lamaHari: lamaHari,
+      stokAwal: lama.stokAwal,
+      stokSaatIni: stok,
+      dibuatPada: lama.dibuatPada,
+      pengingat: pengingat,
+    );
+    await BasisData.instance.simpanObat(baru);
+
+    final jadwalObat = state.jadwal.where((j) => j.obatId == id).toList();
+    // Batalkan notifikasi jadwal mendatang yang lama.
+    for (final j in jadwalObat) {
+      if (j.jadwalPada.isAfter(sekarang)) {
+        await Notifikasi.instance.batalkan(_idNotif(j));
+      }
+    }
+    // Hapus jadwal mendatang yang belum ditandai.
+    final dihapus = jadwalObat
+        .where((j) => j.ditandaiPada == null && j.jadwalPada.isAfter(sekarang))
+        .toList();
+    final idDihapus = dihapus.map((j) => j.id).toSet();
+    await BasisData.instance.hapusBanyakJadwal(idDihapus.toList());
+    // Samakan nama & dosis pada jadwal yang tersisa (riwayat/tertandai).
+    await BasisData.instance
+        .ubahJadwalUntukObat(id, nama: baru.nama, dosis: dosis);
+
+    final waktu = generateJadwal(
+      frekuensi: frekuensi,
+      lamaHari: lamaHari,
+      mulaiHari: lama.dibuatPada,
+    );
+    final waktuAda = jadwalObat
+        .where((j) => !idDihapus.contains(j.id))
+        .map((j) => j.jadwalPada)
+        .toSet();
+    final buat = <Jadwal>[];
+    for (final w in waktu) {
+      if (!w.isAfter(sekarang)) continue;
+      if (waktuAda.contains(w)) continue;
+      buat.add(Jadwal(
+          obatId: id, namaObat: baru.nama, dosis: dosis, jadwalPada: w));
+    }
+    await BasisData.instance.simpanBanyakJadwal(buat);
+    if (pengingat) {
+      for (final j in buat) {
+        await _jadwalkanNotif(j, baru);
+      }
+    }
+    await muat();
+    return '';
+  }
+
+  /// Tambah stok obat (dari tombol "Tambah Stok" di kartu obat).
+  Future<void> tambahStok(String id, double jumlah) async {
+    final o = obatDariId(id);
+    if (o == null || jumlah <= 0) return;
+    final baru = (o.stokSaatIni + jumlah).clamp(0, 1e9).toDouble();
+    await BasisData.instance.ubahStok(id, baru);
+    await muat();
+  }
+
   Future<void> hapusObat(String id) async {
+    for (final j in state.jadwal.where((j) => j.obatId == id)) {
+      await Notifikasi.instance.batalkan(_idNotif(j));
+    }
     await BasisData.instance.hapusObat(id);
-    await Notifikasi.instance.batalkanSemuaUntukObat(id);
     await muat();
   }
 

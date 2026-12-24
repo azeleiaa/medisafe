@@ -11,20 +11,21 @@ void main() {
     databaseFactory = databaseFactoryFfi;
     await initializeDateFormatting('id');
   });
-  testWidgets('Beranda tampil dalam Bahasa Indonesia', (t) async {
+  testWidgets('Jadwal Hari Ini tampil dalam Bahasa Indonesia', (t) async {
     await t.pumpWidget(const ProviderScope(child: MediSafeApp()));
     await t.pumpAndSettle();
-    expect(find.text('Beranda'), findsWidgets);
+    expect(find.text('Jadwal'), findsWidgets);
+    expect(find.text('Jadwal Hari Ini'), findsOneWidget);
     expect(find.byKey(const Key('judul-jadwal-hari-ini')), findsOneWidget);
   });
 
-  testWidgets('Navigasi bawah punya 4 tab', (t) async {
+  testWidgets('Navigasi bawah punya 3 tab', (t) async {
     await t.pumpWidget(const ProviderScope(child: MediSafeApp()));
     await t.pumpAndSettle();
-    expect(find.byKey(const Key('nav-home')), findsOneWidget);
-    expect(find.byKey(const Key('nav-obat')), findsOneWidget);
     expect(find.byKey(const Key('nav-jadwal')), findsOneWidget);
+    expect(find.byKey(const Key('nav-obat')), findsOneWidget);
     expect(find.byKey(const Key('nav-riwayat')), findsOneWidget);
+    expect(find.byKey(const Key('nav-home')), findsNothing);
   });
 
   testWidgets('Form tambah obat: validasi nama wajib', (t) async {
@@ -37,9 +38,6 @@ void main() {
     expect(find.byKey(const Key('field-nama')), findsOneWidget);
     expect(find.byKey(const Key('field-dosis')), findsOneWidget);
     expect(find.byKey(const Key('btn-simpan-obat')), findsOneWidget);
-    // Form lebih panjang dari layar -> scroll ke tombol dulu
-    await t.ensureVisible(find.byKey(const Key('btn-simpan-obat')));
-    await t.pumpAndSettle();
     // Simpan tanpa nama -> error tampil
     await t.tap(find.byKey(const Key('btn-simpan-obat')));
     await t.pumpAndSettle();

@@ -1,8 +1,6 @@
 appId: com.medisafe.medisafe
 ---
 - launchApp
-- tapOn: "Beranda"
-- tapOn:
-    text: "Riwayat"
-- assertVisible: ".*Kepatuhan keseluruhan.*"
+- tapOn: "Riwayat"
+- assertVisible: ".*Tingkat Kepatuhan.*"
 - takeScreenshot: riwayat

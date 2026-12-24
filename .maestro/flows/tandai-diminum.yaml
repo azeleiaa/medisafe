@@ -3,7 +3,7 @@ appId: com.medisafe.medisafe
 - launchApp
 - assertVisible: ".*Jadwal Hari Ini.*"
 - tapOn:
-    text: "Diminum"
+    text: ".*(Terlewat|Belum Diminum|Tandai Diminum).*"
     index: 0
 - assertVisible: "Batal"
 - takeScreenshot: tandai-diminum

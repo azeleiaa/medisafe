@@ -1,31 +1,36 @@
 # STATUS — MediSafe (laporan akhir)
 
 ## Ringkasan
-Aplikasi Flutter **MediSafe** (Bahasa Indonesia, data lokal sqflite) selesai: 5 layar sesuai desain inspo yang disetujui (navbar SVG, spasi lega, navy muda #1C3553), 9 unit/widget test lolos, 5/5 alur E2E Maestro lolos di emulator Android, materi promo jadi (PDF+PNG).
+Aplikasi Flutter **MediSafe** (Bahasa Indonesia, data lokal sqflite) selesai dengan **desain baru** (putih/teal #0D6E6E, navigasi bawah 3 tab: Jadwal, Obat, Riwayat) sesuai 4 mockup PNG di `design/`: Jadwal Hari Ini, Daftar Obat, Tambah/Ubah Obat, Riwayat & Kepatuhan. 9 unit/widget test lolos, 5/5 alur E2E Maestro lolos di emulator Android.
 
 ## Lingkungan
-Flutter 3.50.3, Android emulator Medium_Phone_API_37.0 (emulator-5554), Maestro 2.13.0, Chrome headless. iOS tidak tersedia (host Windows) → platform android saja. Penyimpanan lokal (bukan Supabase) sesuai permintaan user.
+Flutter 3.50.3, Android emulator Medium_Phone_API_37.0 (emulator-5554), Maestro 2.13.0. iOS tidak tersedia (host Windows) → platform android saja. Penyimpanan lokal sqflite (database v2, kolom `pengingat`).
 
 ## Tahapan — semua done
 | Tahap | Status |
 |---|---|
 | intake | done — `docs/brief.md` |
-| design | done — PRD + 5 layar HTML/PNG (revisi: inspo, navbar SVG, spasi, navy muda) |
-| build | done — APK debug `app/build/app/outputs/flutter-apk/app-debug.apk`, tur 5 layar |
-| promo | done — flyer A5, brosur, post 1080 |
+| design | done — redesain: 4 PNG baru di `design/` (putih/teal, 3 tab) |
+| build | done — APK debug `app/build/app/outputs/flutter-apk/app-debug.apk`, tur 4 layar desain baru |
 | test | done — 5/5 Maestro lolos |
-| fix | done — ISS-1 (flow E2E, bukan bug aplikasi) |
+| fix | done — semantik ganda dirapikan, label form lama disesuaikan dengan desain baru |
+
+## Fitur
+- CRUD obat + jadwal otomatis (frekuensi × lama hari; jam 1x=08.00, 2x=08.00/20.00, 3x=07.00/13.00/19.00).
+- Jadwal Hari Ini: tandai diminum (stok berkurang), batal tandai via kartu/SnackBar "Batal" (stok kembali), batas tepat waktu 2 jam.
+- Daftar Obat: pencarian, Ubah (termasuk Hapus Obat), Tambah Stok, badge stok aman/menipis.
+- Riwayat & Kepatuhan: ring skor, filter Semua/Tepat Waktu/Terlewat, riwayat per tanggal, kepatuhan per obat.
+- Pengingat notifikasi lokal (flutter_local_notifications) dengan switch aktif/nonaktif per obat.
 
 ## Tes
-- `flutter test`: 9/9 (6 logika: 15 jadwal, jam otomatis, 14.30 vs 15.30, stok 7 vs 9, kepatuhan 80% + 3 widget).
-- Maestro android: tambah-obat ✅, tandai-diminum ✅, batal-reset ✅, stok-menipis ✅, riwayat ✅.
-- Issue: ISS-1 — inputText Maestro menumpuk di atas nilai default (stok "107"); diperbaiki dengan `eraseText` di flow; aplikasi tidak diubah (logika sudah benar).
+- `flutter test`: 9/9 (6 logika: 15 jadwal, jam otomatis, 14.30 vs 15.30, stok 7 vs 9, kepatuhan 80% + 3 widget untuk 3 tab & validasi form).
+- Maestro android (desain baru): tambah-obat ✅, tandai-diminum ✅, batal-reset ✅, stok-menipis ✅, riwayat ✅ + tur 4 layar ✅.
 
 ## Cara menjalankan
 1. `cd app && flutter pub get && flutter run` (atau `flutter build apk --debug`, install APK).
-2. Tambah obat → tandai "Sudah Diminum" → pantau banner stok & skor Riwayat.
+2. Tambah obat lewat tombol + → tandai "Tandai Diminum" di Jadwal Hari Ini → pantau stok & skor di Riwayat.
 3. E2E: `maestro --device emulator-5554 test .maestro/flows/<alur>.yaml`.
 4. Dashboard: http://localhost:4000 (tetap menyala via pm2 `builder-medisafe`).
 
 ## Link hasil
-Lihat dashboard tab Hasil & Promo: APK, flyer-a5.pdf, brosur-trifold.pdf, post-1080.png, screenshot Desain vs Hasil per layar.
+Lihat dashboard tab Hasil & Promo: APK, screenshot Desain vs Hasil per layar (`.builder/artifacts/build/android/`).
