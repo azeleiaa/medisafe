@@ -30,7 +30,7 @@ Flutter 3.50.3, Android emulator Medium_Phone_API_37.0 (emulator-5554), Maestro 
 1. `cd app && flutter pub get && flutter run` (atau `flutter build apk --debug`, install APK).
 2. Tambah obat lewat tombol + → tandai "Tandai Diminum" di Jadwal Hari Ini → pantau stok & skor di Riwayat.
 3. E2E: `maestro --device emulator-5554 test .maestro/flows/<alur>.yaml`.
-4. Dashboard: http://localhost:4000 (tetap menyala via pm2 `builder-medisafe`).
+4. Dashboard: http://localhost:4001 (pm2 `builder-medisafe`; port 4000 dipakai dashboard CuanLog). Tampilan "Desain vs Hasil" sudah memakai 4 mockup baru di `design/png/`.
 
 ## Link hasil
 Lihat dashboard tab Hasil & Promo: APK, screenshot Desain vs Hasil per layar (`.builder/artifacts/build/android/`).
