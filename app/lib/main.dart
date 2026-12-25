@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'notifications.dart';
+import 'providers.dart';
 import 'screens/history.dart';
 import 'screens/jadwal.dart';
 import 'screens/medicines.dart';
@@ -218,8 +222,71 @@ class _NavItem extends StatelessWidget {
   }
 }
 
-class MediSafeApp extends StatelessWidget {
+class MediSafeApp extends ConsumerStatefulWidget {
   const MediSafeApp({super.key});
+  @override
+  ConsumerState<MediSafeApp> createState() => _MediSafeAppState();
+}
+
+class _MediSafeAppState extends ConsumerState<MediSafeApp>
+    with WidgetsBindingObserver {
+  Timer? _timerJam;
+  final _mono = Stopwatch()..start();
+  Duration _monoTerakhir = Duration.zero;
+  DateTime _wallTerakhir = DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    // Pengingat harus ikut menyesuaikan bila jam perangkat diubah manual.
+    // Timer tidak dijalankan di widget test agar tidak ada timer menggantung.
+    if (!Platform.environment.containsKey('FLUTTER_TEST')) {
+      _timerJam = Timer.periodic(const Duration(seconds: 5), (_) {
+        _cekPergeseranJam();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _timerJam?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _resetPatokanWaktu();
+      _sinkronUlang();
+    }
+  }
+
+  void _resetPatokanWaktu() {
+    _monoTerakhir = _mono.elapsed;
+    _wallTerakhir = DateTime.now();
+  }
+
+  void _cekPergeseranJam() {
+    final mono = _mono.elapsed;
+    final wall = DateTime.now();
+    final deltaMono = mono - _monoTerakhir;
+    final deltaWall = wall.difference(_wallTerakhir);
+    _monoTerakhir = mono;
+    _wallTerakhir = wall;
+    // Selisih jam dinding vs stopwatch menandakan jam perangkat digeser.
+    if ((deltaWall - deltaMono).abs() > const Duration(seconds: 2)) {
+      _sinkronUlang();
+    }
+  }
+
+  void _sinkronUlang() {
+    try {
+      ref.read(mediSafeProvider.notifier).sinkronkanNotifikasi();
+    } catch (_) {}
+  }
+
   @override
   Widget build(BuildContext context) => MaterialApp.router(
         title: 'MediSafe',

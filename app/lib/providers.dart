@@ -56,11 +56,22 @@ class MediSafeController extends Notifier<MediSafeState> {
         pada: j.jadwalPada,
       );
 
+  Future<void> _antreanSinkron = Future<void>.value();
+
   /// Sinkronkan ulang semua pengingat dengan jadwal di database.
-  /// Dipanggil saat aplikasi dibuka: membatalkan alarm lama (mis. sisa versi
-  /// inexact / jadwal yang sudah lewat) lalu menjadwalkan ulang jadwal
+  /// Dipanggil saat aplikasi dibuka/dilanjutkan, saat jam perangkat berubah,
+  /// dan setelah data obat berubah: membatalkan alarm lama (sisa versi inexact,
+  /// jadwal lewat, atau jam yang bergeser) lalu menjadwalkan ulang jadwal
   /// mendatang yang belum diminum dan pengingatnya aktif.
-  Future<void> sinkronkanNotifikasi() async {
+  /// Antrean diserialisasi agar dua sinkron bersamaan tidak saling membatalkan.
+  Future<void> sinkronkanNotifikasi() {
+    _antreanSinkron = _antreanSinkron
+        .then((_) => _sinkronInti())
+        .catchError((_) {});
+    return _antreanSinkron;
+  }
+
+  Future<void> _sinkronInti() async {
     await Notifikasi.instance.batalkanSemua();
     final sekarang = DateTime.now();
     for (final j in state.jadwal) {
@@ -110,12 +121,8 @@ class MediSafeController extends Notifier<MediSafeState> {
         .toList();
     await BasisData.instance.simpanObat(obat);
     await BasisData.instance.simpanBanyakJadwal(list);
-    if (pengingat) {
-      for (final j in list) {
-        await _jadwalkanNotif(j, obat);
-      }
-    }
     await muat();
+    await sinkronkanNotifikasi();
     return '';
   }
 
@@ -157,12 +164,6 @@ class MediSafeController extends Notifier<MediSafeState> {
     await BasisData.instance.simpanObat(baru);
 
     final jadwalObat = state.jadwal.where((j) => j.obatId == id).toList();
-    // Batalkan notifikasi jadwal mendatang yang lama.
-    for (final j in jadwalObat) {
-      if (j.jadwalPada.isAfter(sekarang)) {
-        await Notifikasi.instance.batalkan(_idNotif(j));
-      }
-    }
     // Hapus jadwal mendatang yang belum ditandai.
     final dihapus = jadwalObat
         .where((j) => j.ditandaiPada == null && j.jadwalPada.isAfter(sekarang))
@@ -190,12 +191,8 @@ class MediSafeController extends Notifier<MediSafeState> {
           obatId: id, namaObat: baru.nama, dosis: dosis, jadwalPada: w));
     }
     await BasisData.instance.simpanBanyakJadwal(buat);
-    if (pengingat) {
-      for (final j in buat) {
-        await _jadwalkanNotif(j, baru);
-      }
-    }
     await muat();
+    await sinkronkanNotifikasi();
     return '';
   }
 
@@ -209,11 +206,9 @@ class MediSafeController extends Notifier<MediSafeState> {
   }
 
   Future<void> hapusObat(String id) async {
-    for (final j in state.jadwal.where((j) => j.obatId == id)) {
-      await Notifikasi.instance.batalkan(_idNotif(j));
-    }
     await BasisData.instance.hapusObat(id);
     await muat();
+    await sinkronkanNotifikasi();
   }
 
   Obat? obatDariId(String id) {
@@ -239,6 +234,7 @@ class MediSafeController extends Notifier<MediSafeState> {
     }
     await Notifikasi.instance.batalkan(jadwalId.hashCode & 0x7fffffff);
     await muat();
+    await sinkronkanNotifikasi();
   }
 
   /// Batalkan/reset: hapus waktu tandai + kembalikan stok.
@@ -250,11 +246,11 @@ class MediSafeController extends Notifier<MediSafeState> {
     if (o != null) {
       await BasisData.instance
           .ubahStok(o.id, o.stokSaatIni + o.dosisPerMinum);
-      // Pengingat yang tadi dibatalkan saat ditandai dipasang lagi bila
-      // jadwalnya masih di masa depan.
-      if (o.pengingat) await _jadwalkanNotif(j, o);
     }
     await muat();
+    // Pengingat yang tadi dibatalkan saat ditandai dipasang lagi bila
+    // jadwalnya masih di masa depan.
+    await sinkronkanNotifikasi();
   }
 
   /// Obat yang stoknya cukup <= 2 hari penuh.

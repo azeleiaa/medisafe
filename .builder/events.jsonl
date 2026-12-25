@@ -108,3 +108,4 @@
 {"t":"2026-12-25T00:49:08.911Z","stage":"fix","level":"info","msg":"Tombol Tandai Diminum tampil di semua kartu jadwal belum diminum; manifest receiver notifikasi + uji notifikasi lokal lolos; data emulator direset bersih; 9 tes + 5/5 E2E lolos"}
 {"t":"2026-12-25T00:53:19.403Z","stage":"build","level":"info","msg":"Ikon aplikasi kustom MediSafe (kapsul + centang, teal) menggantikan ikon Flutter default; adaptive icon + ikon notifikasi monokrom + label MediSafe"}
 {"t":"2026-12-25T01:04:31.253Z","stage":"fix","level":"info","msg":"Perbaiki notifikasi telat: inexact alarm (window 1 jam) -> exactAllowWhileIdle + izin exact alarm + sinkron ulang pengingat saat app dibuka; uji notifikasi muncul tepat waktu"}
+{"t":"2026-12-25T01:16:10.563Z","stage":"fix","level":"info","msg":"Resync pengingat saat resume aplikasi + deteksi pergeseran jam perangkat + antrean sinkron setelah mutasi data; uji ubah jam ke 12:59, notifikasi 13:00 muncul; data emulator direset bersih"}

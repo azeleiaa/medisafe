@@ -84,10 +84,12 @@ class Notifikasi {
     } catch (_) {}
   }
 
+  /// Batalkan semua notifikasi yang masih terjadwal (pending), tanpa
+  /// menghapus notifikasi yang sudah tampil di status bar.
   Future<void> batalkanSemua() async {
     if (!_siap) return;
     try {
-      await _plugin.cancelAll();
+      await _plugin.cancelAllPendingNotifications();
     } catch (_) {}
   }
 

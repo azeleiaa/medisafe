@@ -10,7 +10,7 @@
   "current": {
     "stage": "fix",
     "status": "done",
-    "message": "Notifikasi tepat waktu: alarm exactAllowWhileIdle + izin exact alarm, resync pengingat saat app dibuka; uji notifikasi muncul tepat waktu; 9 tes lolos"
+    "message": "Pengingat resync otomatis saat app resume, jam perangkat bergeser, dan setiap perubahan data obat; diuji ubah jam emulator ke 12.59 -> notifikasi 13.00 muncul; 9 tes lolos"
   },
   "stages": [
     {
@@ -167,5 +167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-25T01:04:31.253Z"
+  "updatedAt": "2026-12-25T01:16:10.563Z"
 }
