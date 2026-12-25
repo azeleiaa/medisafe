@@ -8,9 +8,9 @@
     "prompt": "Aplikasi Flutter MediSafe untuk pasien atau keluarga mengatur jadwal minum obat dan mencatat kepatuhan. Bahasa Indonesia, data lokal shared_preferences/sqflite."
   },
   "current": {
-    "stage": "fix",
+    "stage": "build",
     "status": "done",
-    "message": "Pengingat resync otomatis saat app resume, jam perangkat bergeser, dan setiap perubahan data obat; diuji ubah jam emulator ke 12.59 -> notifikasi 13.00 muncul; 9 tes lolos"
+    "message": "Ganti seluruh font aplikasi ke Plus Jakarta Sans (Jakarta Sans) yang dibundel lokal; APK debug sudah di-install"
   },
   "stages": [
     {
@@ -167,5 +167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-25T01:16:10.563Z"
+  "updatedAt": "2026-12-25T01:22:27.493Z"
 }

@@ -755,7 +755,7 @@ class _LayarFormObatState extends ConsumerState<LayarFormObat> {
                                         style: const TextStyle(
                                             fontSize: 15,
                                             color: ink,
-                                            fontFamily: 'Roboto'),
+                                            fontFamily: 'PlusJakartaSans'),
                                         dropdownColor: Colors.white,
                                         borderRadius:
                                             BorderRadius.circular(12),

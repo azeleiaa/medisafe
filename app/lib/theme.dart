@@ -32,7 +32,7 @@ ThemeData temaMediSafe() {
     colorScheme: skema,
     useMaterial3: true,
     scaffoldBackgroundColor: bgSoft,
-    fontFamily: 'Roboto',
+    fontFamily: 'PlusJakartaSans',
     splashFactory: InkSparkle.splashFactory,
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
