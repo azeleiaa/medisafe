@@ -1,7 +1,7 @@
 # PRD — MediSafe
 
-> **Versi:** 1.0.0 · **Tanggal:** 25 Desember 2026 · **Platform:** Android 8.0+ (Flutter) · **Bahasa:** Indonesia penuh
-> **Status:** Rilis (APK v1.0.0 tersedia di GitHub Releases)
+> **Versi:** 1.0.1 · **Tanggal:** 25 Desember 2026 · **Platform:** Android 8.0+ (Flutter) · **Bahasa:** Indonesia penuh
+> **Status:** Rilis (APK v1.0.1 tersedia di GitHub Releases)
 
 ## 1. Ringkasan
 **MediSafe** adalah aplikasi pengingat dan pencatat minum obat untuk pasien maupun keluarga. Pengguna menambahkan obat (nama, dosis, frekuensi, lama pengobatan, stok), lalu aplikasi otomatis membuat seluruh jadwal minum obat, mengirim **notifikasi pengingat tepat waktu**, mencatat konsumsi obat (stok berkurang otomatis), memberi **peringatan stok menipis**, dan menampilkan **riwayat serta skor kepatuhan**.
@@ -211,14 +211,17 @@ Migrasi v1 → v2: `ALTER TABLE obat ADD COLUMN pengingat INTEGER NOT NULL DEFAU
 - **Unit & widget test (`flutter test`):** 9/9 lolos — 6 test logika (15 jadwal, jam otomatis 1×/2×/3×, batas terlewat 120 menit/14.30 vs 15.30, stok menipis 7 vs 9, kepatuhan 80%, status tepat waktu/terlewat) + 3 widget test (navigasi 3 tab, judul `judul-jadwal-hari-ini`, validasi form).
 - **E2E Maestro:** 5/5 alur (`tambah-obat`, `tandai-diminum`, `batal-reset`, `stok-menipis`, `riwayat`) + tur 4 layar lolos di emulator Android.
 - **Verifikasi notifikasi:** alarm terdaftar `window=0 exactAllowReason=policy_permission`; notifikasi muncul tepat pada jam jadwal (diuji pada emulator dengan mengubah jam ke 12.59 → notifikasi 13.00 muncul); notifikasi uji probe 20 detik muncul dengan ikon baru.
+- **Verifikasi build release (v1.0.1):** `res/raw/keep.xml` menjaga `drawable/ic_stat_medisafe` dari resource shrinker (tanpa ini `initialize()` gagal `invalid_icon` dan notifikasi tidak pernah dijadwalkan); APK release diuji di emulator: probe notifikasi muncul + ikon tampil, dan alur nyata tambah obat (Paracetamol 2× sehari) mendaftarkan 5 alarm exact (`window=0`).
 - **UI:** 4 layar utama sesuai mockup di `design/` (1:1); tombol **Tandai Diminum** teal penuh di semua kartu belum diminum.
 
 ## 15. Rilis & distribusi
 - **Repo:** https://github.com/azeleiaa/medisafe
-- **Release v1.0.0:** https://github.com/azeleiaa/medisafe/releases/tag/v1.0.0
-- **Download APK (langsung):** https://github.com/azeleiaa/medisafe/releases/download/v1.0.0/medisafe-v1.0.0.apk (±51 MB, Android 8.0+)
+- **Release v1.0.1:** https://github.com/azeleiaa/medisafe/releases/tag/v1.0.1
+- **Download APK (langsung):** https://github.com/azeleiaa/medisafe/releases/download/v1.0.1/medisafe-v1.0.1.apk (±51 MB, Android 8.0+)
 - **README:** https://github.com/azeleiaa/medisafe#readme (fitur, screenshot di `docs/screenshots/`, cara build & test)
 - **Cara install:** download APK → buka → izinkan *Install unknown apps* bila diminta → Install → beri izin **Notifikasi**.
+- **Troubleshooting notifikasi:** aktifkan izin Notifikasi, izin *Alarm & pengingat* (Android 12+), dan matikan optimasi baterai untuk MediSafe di HP dengan manajemen baterai agresif; buka aplikasi sekali setelah install agar pengingat disinkronkan.
+- **Riwayat rilis:** v1.0.0 — rilis awal (notifikasi tidak muncul di APK release karena resource ikon `ic_stat_medisafe` terbuang oleh resource shrinker); v1.0.1 — perbaikan `res/raw/keep.xml` agar ikon notifikasi dipertahankan, versi 1.0.1+2.
 
 ## 16. Roadmap (di luar rilis 1.0.0)
 - Snooze pengingat & pengingat bertingkat.

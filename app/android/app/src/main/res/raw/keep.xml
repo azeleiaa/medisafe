@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon notifikasi dirujuk berdasarkan nama dari kode Dart
+     (@drawable/ic_stat_medisafe), jadi resource shrinker tidak bisa melihat
+     pemakaiannya. Tanpa keep ini ikon terbuang di build release sehingga
+     inisialisasi notifikasi gagal (invalid_icon) dan notifikasi tidak muncul. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_medisafe" />

@@ -17,12 +17,19 @@
 
 ## 📥 Download APK
 
-**[⬇️ Download MediSafe v1.0.0 (APK)](https://github.com/azeleiaa/medisafe/releases/download/v1.0.0/medisafe-v1.0.0.apk)** · [Halaman rilis](https://github.com/azeleiaa/medisafe/releases/latest)
+**[⬇️ Download MediSafe v1.0.1 (APK)](https://github.com/azeleiaa/medisafe/releases/download/v1.0.1/medisafe-v1.0.1.apk)** · [Halaman rilis](https://github.com/azeleiaa/medisafe/releases/latest)
 
 - **Platform:** Android 8.0+ (ARM)
 - **Ukuran:** ±51 MB
 - **Cara install:** download APK → buka file → izinkan *Install unknown apps* bila diminta → Install → beri izin **Notifikasi** saat pertama kali dibuka.
 - **Catatan:** APK rilis ini ditandatangani dengan debug key untuk keperluan uji coba/distribusi internal.
+- **Sudah download v1.0.0?** Pada v1.0.0 notifikasi tidak muncul di APK release karena ikon notifikasi terbuang saat build. Silakan download ulang **v1.0.1** lalu install (timpa) di atasnya.
+
+### 🔔 Kalau notifikasi belum muncul di HP
+1. Buka **Setelan → Aplikasi → MediSafe → Notifikasi** → pastikan izin notifikasi **aktif** (dan kanal "Jadwal Minum Obat" tidak dimatikan).
+2. Buka **Setelan → Aplikasi → MediSafe → Alarm & pengingat** (Android 12+) → aktifkan **Izinkan alarm & pengingat** agar pengingat tepat waktu.
+3. Matikan optimasi baterai untuk MediSafe (mis. *Setelan → Baterai → Tidak dibatasi*), terutama di HP Xiaomi/Redmi, Oppo, Vivo, Samsung, dan Realme yang agresif mematikan aplikasi latar belakang.
+4. Buka aplikasi sekali setelah install/mengubah jam HP agar pengingat disinkronkan ulang otomatis.
 
 > Semua data obat, jadwal, dan riwayat tersimpan di database lokal perangkat — tidak dikirim ke server mana pun.
 
@@ -36,7 +43,7 @@
   - 2× sehari → 08.00, 20.00
   - 3× sehari → 07.00, 13.00, 19.00
   - Total jadwal = frekuensi × lama pengobatan.
-- **Notifikasi lokal** — pengingat minum obat memakai *exact alarm* agar tidak tertunda, otomatis disinkronkan ulang saat jam perangkat berubah atau aplikasi dibuka kembali, serta tetap terjadwal setelah perangkat restart.
+- **Notifikasi lokal** — pengingat minum obat memakai *exact alarm* agar tidak tertunda, otomatis disinkronkan ulang saat jam perangkat berubah atau aplikasi dibuka kembali, serta tetap terjadwal setelah perangkat restart (ikon notifikasi dijamin tidak terbuang di build release lewat `res/raw/keep.xml`).
 - **Tandai diminum / batalkan** — stok otomatis berkurang saat diminum dan kembali saat ditandai batal; tersedia lewat tombol **Batal** di snackbar atau dialog.
 - **Peringatan stok menipis** — muncul bila sisa stok tidak cukup lebih dari 2 hari.
 - **Daftar Obat** — CRUD obat lengkap: tambah, ubah, hapus, tambah stok, pencarian, dan badge stok aman/menipis.
