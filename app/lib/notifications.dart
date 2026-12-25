@@ -26,6 +26,16 @@ class Notifikasi {
       } catch (_) {
         // Izin ditolak / tidak tersedia — aplikasi tetap jalan tanpa notifikasi.
       }
+      try {
+        // Pengingat obat harus tepat waktu (bukan alarm inexact yang bisa
+        // tertunda sampai 1 jam oleh Doze/App Standby).
+        final bisaTepat = await androidImpl?.canScheduleExactNotifications();
+        if (bisaTepat == false) {
+          await androidImpl?.requestExactAlarmsPermission();
+        }
+      } catch (_) {
+        // Perangkat tidak mendukung exact alarm — fallback ke inexact.
+      }
       _siap = true;
     } catch (_) {
       _siap = false;
@@ -38,30 +48,46 @@ class Notifikasi {
     required String isi,
     required DateTime pada,
   }) async {
-    if (!_siap || pada.isBefore(DateTime.now())) return;
+    if (!_siap || !pada.isAfter(DateTime.now())) return;
+    final tanggal = tz.TZDateTime.from(pada, tz.local);
+    const detail = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'medisafe_jadwal',
+        'Jadwal Minum Obat',
+        importance: Importance.high,
+        priority: Priority.high,
+      ),
+    );
+    Future<void> jadwal(AndroidScheduleMode mode) => _plugin.zonedSchedule(
+          id: id,
+          title: judul,
+          body: isi,
+          scheduledDate: tanggal,
+          notificationDetails: detail,
+          androidScheduleMode: mode,
+        );
     try {
-      await _plugin.zonedSchedule(
-        id: id,
-        title: judul,
-        body: isi,
-        scheduledDate: tz.TZDateTime.from(pada, tz.local),
-        notificationDetails: const NotificationDetails(
-          android: AndroidNotificationDetails(
-            'medisafe_jadwal',
-            'Jadwal Minum Obat',
-            importance: Importance.high,
-            priority: Priority.high,
-          ),
-        ),
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      );
-    } catch (_) {}
+      // Utamakan exactAllowWhileIdle agar notifikasi tidak tertunda Doze.
+      await jadwal(AndroidScheduleMode.exactAllowWhileIdle);
+    } catch (_) {
+      try {
+        // Cadangan bila izin exact alarm tidak tersedia di perangkat.
+        await jadwal(AndroidScheduleMode.inexactAllowWhileIdle);
+      } catch (_) {}
+    }
   }
 
   Future<void> batalkan(int id) async {
     if (!_siap) return;
     try {
       await _plugin.cancel(id: id);
+    } catch (_) {}
+  }
+
+  Future<void> batalkanSemua() async {
+    if (!_siap) return;
+    try {
+      await _plugin.cancelAll();
     } catch (_) {}
   }
 

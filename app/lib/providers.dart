@@ -18,7 +18,11 @@ class MediSafeState {
 class MediSafeController extends Notifier<MediSafeState> {
   @override
   MediSafeState build() {
-    muat();
+    muat().then((_) async {
+      try {
+        await sinkronkanNotifikasi();
+      } catch (_) {}
+    });
     return const MediSafeState();
   }
 
@@ -51,6 +55,21 @@ class MediSafeController extends Notifier<MediSafeState> {
         isi: '${o.nama}, ${tampilDosis(o.dosisPerMinum)} ${o.satuanDosis}',
         pada: j.jadwalPada,
       );
+
+  /// Sinkronkan ulang semua pengingat dengan jadwal di database.
+  /// Dipanggil saat aplikasi dibuka: membatalkan alarm lama (mis. sisa versi
+  /// inexact / jadwal yang sudah lewat) lalu menjadwalkan ulang jadwal
+  /// mendatang yang belum diminum dan pengingatnya aktif.
+  Future<void> sinkronkanNotifikasi() async {
+    await Notifikasi.instance.batalkanSemua();
+    final sekarang = DateTime.now();
+    for (final j in state.jadwal) {
+      if (j.ditandaiPada != null || !j.jadwalPada.isAfter(sekarang)) continue;
+      final o = obatDariId(j.obatId);
+      if (o == null || !o.pengingat) continue;
+      await _jadwalkanNotif(j, o);
+    }
+  }
 
   /// Simpan obat baru + generate seluruh jadwal + (best-effort) notifikasi.
   /// Aturan: total jadwal = frekuensi x lama hari; jam 1x=[08.00],
@@ -231,6 +250,9 @@ class MediSafeController extends Notifier<MediSafeState> {
     if (o != null) {
       await BasisData.instance
           .ubahStok(o.id, o.stokSaatIni + o.dosisPerMinum);
+      // Pengingat yang tadi dibatalkan saat ditandai dipasang lagi bila
+      // jadwalnya masih di masa depan.
+      if (o.pengingat) await _jadwalkanNotif(j, o);
     }
     await muat();
   }
