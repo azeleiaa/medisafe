@@ -113,3 +113,4 @@
 {"t":"2026-12-25T01:40:04.290Z","stage":"promo","level":"info","msg":"Tambah README (fitur, screenshot, cara build) + GitHub Release v1.0.0 dengan APK release"}
 {"t":"2026-12-25T01:49:41.954Z","stage":"docs","level":"info","msg":"Update docs/PRD.md sesuai implementasi terkini (3 tab, exact alarm, sqflite v2, font, ikon, rilis) + salin ke Downloads"}
 {"t":"2026-12-25T04:53:52.315Z","stage":"fix","level":"info","msg":"Fix notifikasi tidak muncul di APK release: resource shrinker membuang drawable/ic_stat_medisafe -> tambah res/raw/keep.xml; versi 1.0.1+2; uji release di emulator lolos; rilis v1.0.1"}
+{"t":"2026-12-25T05:12:53.226Z","stage":"fix","level":"info","msg":"v1.0.2: buat channel medisafe_jadwal di init (app muncul di Setelan > Notifikasi); uji E2E release: ubah jam 12:57, tambah Vitamin A 3x, layar terkunci, notif 13:00 muncul; rilis v1.0.2"}

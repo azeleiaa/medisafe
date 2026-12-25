@@ -10,7 +10,7 @@
   "current": {
     "stage": "fix",
     "status": "done",
-    "message": "Fix notifikasi APK release: keep.xml jaga ikon ic_stat_medisafe; rilis v1.0.1"
+    "message": "v1.0.2: channel notifikasi dibuat saat init agar MediSafe muncul di Setelan Notifikasi; E2E release dengan layar terkunci lolos"
   },
   "stages": [
     {
@@ -167,5 +167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-25T04:53:52.315Z"
+  "updatedAt": "2026-12-25T05:12:53.226Z"
 }

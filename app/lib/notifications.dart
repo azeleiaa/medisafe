@@ -22,6 +22,20 @@ class Notifikasi {
       final androidImpl = _plugin.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
       try {
+        // Buat channel sejak awal agar aplikasi langsung terdaftar di
+        // Setelan > Notifikasi (sebelumnya channel baru dibuat saat notifikasi
+        // pertama tampil, sehingga di sebagian HP MediSafe tidak muncul di
+        // daftar aplikasi pada pengaturan notifikasi).
+        await androidImpl?.createNotificationChannel(
+          const AndroidNotificationChannel(
+            'medisafe_jadwal',
+            'Jadwal Minum Obat',
+            description: 'Pengingat jadwal minum obat',
+            importance: Importance.high,
+          ),
+        );
+      } catch (_) {}
+      try {
         await androidImpl?.requestNotificationsPermission();
       } catch (_) {
         // Izin ditolak / tidak tersedia — aplikasi tetap jalan tanpa notifikasi.
