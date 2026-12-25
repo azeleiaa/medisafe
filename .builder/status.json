@@ -8,9 +8,9 @@
     "prompt": "Aplikasi Flutter MediSafe untuk pasien atau keluarga mengatur jadwal minum obat dan mencatat kepatuhan. Bahasa Indonesia, data lokal shared_preferences/sqflite."
   },
   "current": {
-    "stage": "fix",
+    "stage": "build",
     "status": "done",
-    "message": "Jadwal: semua kartu belum diminum menampilkan tombol Tandai Diminum sesuai mockup; manifest notifikasi lengkap + uji notifikasi lokal lolos; data emulator direset bersih; 9 tes + 5/5 E2E lolos"
+    "message": "Ikon aplikasi kustom MediSafe (kapsul putih/mint + centang teal) menggantikan ikon Flutter default: legacy mipmap, adaptive icon Android 8+, ikon notifikasi monokrom, label MediSafe"
   },
   "stages": [
     {
@@ -167,5 +167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-25T00:49:08.911Z"
+  "updatedAt": "2026-12-25T00:53:48.016Z"
 }

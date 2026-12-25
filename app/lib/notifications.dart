@@ -13,7 +13,7 @@ class Notifikasi {
   Future<void> init() async {
     try {
       tz.initializeTimeZones();
-      const android = AndroidInitializationSettings('@mipmap/ic_launcher');
+      const android = AndroidInitializationSettings('@drawable/ic_stat_medisafe');
       const ios = DarwinInitializationSettings();
       await _plugin.initialize(
         settings: const InitializationSettings(
