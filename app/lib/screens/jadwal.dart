@@ -289,6 +289,43 @@ class _ItemJadwal extends ConsumerWidget {
       sub = '$dosis · Ditandai ${fmtJam.format(j.ditandaiPada!)}';
     }
 
+    final tombolTandai = Semantics(
+      button: true,
+      container: true,
+      label: 'Tandai Diminum',
+      excludeSemantics: true,
+      onTap: () => _tandai(context, ref),
+      child: GestureDetector(
+        key: Key('btn-take-${j.id}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _tandai(context, ref),
+        child: Container(
+          height: 44,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: teal,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          alignment: Alignment.center,
+          child: const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.check_circle_outline, size: 18, color: Colors.white),
+              SizedBox(width: 8),
+              Text(
+                'Tandai Diminum',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
     final Widget kartu;
     if (aktif) {
       final batas = j.jadwalPada.add(const Duration(minutes: batasTerlambatMenit));
@@ -341,38 +378,7 @@ class _ItemJadwal extends ConsumerWidget {
               style: const TextStyle(fontSize: 12.5, color: inkSoft),
             ),
             const SizedBox(height: 14),
-            Semantics(
-              button: true,
-              child: GestureDetector(
-                key: Key('btn-take-${j.id}'),
-                behavior: HitTestBehavior.opaque,
-                onTap: () => _tandai(context, ref),
-                child: Container(
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: teal,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  alignment: Alignment.center,
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.check_circle_outline,
-                          size: 18, color: Colors.white),
-                      SizedBox(width: 8),
-                      Text(
-                        'Tandai Diminum',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            tombolTandai,
           ],
         ),
       );
@@ -400,32 +406,41 @@ class _ItemJadwal extends ConsumerWidget {
       final isi = Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
         decoration: kartuPutih(),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    j.namaObat,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: ink,
-                      height: 1.25,
-                    ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        j.namaObat,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: ink,
+                          height: 1.25,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        sub,
+                        style: const TextStyle(fontSize: 12.5, color: inkSoft),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    sub,
-                    style: const TextStyle(fontSize: 12.5, color: inkSoft),
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(width: 8),
+                chip,
+              ],
             ),
-            const SizedBox(width: 8),
-            chip,
+            if (!sudah) ...[
+              const SizedBox(height: 12),
+              tombolTandai,
+            ],
           ],
         ),
       );
@@ -441,15 +456,7 @@ class _ItemJadwal extends ConsumerWidget {
           ),
         );
       } else {
-        kartu = Semantics(
-          button: true,
-          child: GestureDetector(
-            key: Key('card-take-${j.id}'),
-            behavior: HitTestBehavior.opaque,
-            onTap: () => _tandai(context, ref),
-            child: isi,
-          ),
-        );
+        kartu = isi;
       }
     }
 

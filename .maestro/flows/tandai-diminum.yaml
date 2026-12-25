@@ -1,9 +1,10 @@
 appId: com.medisafe.medisafe
 ---
 - launchApp
-- assertVisible: ".*Jadwal Hari Ini.*"
 - tapOn:
-    text: ".*(Terlewat|Belum Diminum|Tandai Diminum).*"
-    index: 0
+    text: "Allow"
+    optional: true
+- assertVisible: ".*Jadwal Hari Ini.*"
+- tapOn: "Tandai Diminum"
 - assertVisible: "Batal"
 - takeScreenshot: tandai-diminum

@@ -105,3 +105,4 @@
 {"t":"2026-12-11T13:35:07.499Z","stage":"build","level":"info","msg":"Panah kartu obat diperbesar (ikon 22px)"}
 {"t":"2026-12-24T15:53:16.821Z","stage":"build","level":"info","msg":"Redesign 3 tab (Jadwal, Obat, Riwayat) sesuai 4 mockup PNG baru; 9 tes + 5/5 E2E lolos"}
 {"t":"2026-12-24T16:18:13.408Z","stage":"fix","level":"info","msg":"Perbaiki crash assertion saat dialog Tambah Stok ditutup (controller TextField dipindah ke State dialog); 9 tes + 5/5 E2E lolos"}
+{"t":"2026-12-25T00:49:08.911Z","stage":"fix","level":"info","msg":"Tombol Tandai Diminum tampil di semua kartu jadwal belum diminum; manifest receiver notifikasi + uji notifikasi lokal lolos; data emulator direset bersih; 9 tes + 5/5 E2E lolos"}

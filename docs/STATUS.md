@@ -26,6 +26,9 @@ Flutter 3.50.3, Android emulator Medium_Phone_API_37.0 (emulator-5554), Maestro 
 - `flutter test`: 9/9 (6 logika: 15 jadwal, jam otomatis, 14.30 vs 15.30, stok 7 vs 9, kepatuhan 80% + 3 widget untuk 3 tab & validasi form).
 - Maestro android (desain baru): tambah-obat ✅ (termasuk dialog Tambah Stok), tandai-diminum ✅, batal-reset ✅, stok-menipis ✅, riwayat ✅ + tur 4 layar ✅.
 - Perbaikan: crash assertion `_dependents.isEmpty` setelah konfirmasi dialog Tambah Stok — controller TextField dialog dipindah ke State milik dialog agar dibuang setelah route benar-benar unmount.
+- Perbaikan UI Jadwal Hari Ini: semua kartu jadwal yang belum diminum (pending, termasuk yang belum masuk jendela aktif) kini menampilkan tombol teal "Tandai Diminum" penuh sesuai mockup, bukan hanya kartu yang bisa diketuk. Kartu tetap menampilkan chip "Belum Diminum"; kartu aktif tetap berbingkai teal + chip "Aktif Sekarang" + batas tepat waktu.
+- Uji notifikasi lokal: `AndroidManifest.xml` dilengkapi permission `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, serta receiver `ScheduledNotificationReceiver` dan `ScheduledNotificationBootReceiver`. Diuji di emulator dengan probe notifikasi 20 detik (via `--dart-define=NOTIF_PROBE=true`, lalu probe dihapus dari build final): notifikasi "Tes Notifikasi MediSafe" muncul di shade dan terverifikasi lewat `dumpsys notification`; alarm obat juga terdaftar di `dumpsys alarm`. Build final sudah bersih tanpa probe.
+- Keadaan akhir: data aplikasi di emulator direset (`pm clear com.medisafe.medisafe`) lalu dibuka segar ke tampilan awal kosong; izin notifikasi diberikan agar siap pakai.
 
 ## Cara menjalankan
 1. `cd app && flutter pub get && flutter run` (atau `flutter build apk --debug`, install APK).

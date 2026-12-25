@@ -2,6 +2,9 @@ appId: com.medisafe.medisafe
 ---
 - launchApp:
     clearState: true
+- tapOn:
+    text: "Allow"
+    optional: true
 - tapOn: "Tambah Obat"
 - tapOn: "Isi Nama Obat.*"
 - inputText: "Uji Stok Tujuh"
