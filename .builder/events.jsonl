@@ -111,3 +111,4 @@
 {"t":"2026-12-25T01:16:10.563Z","stage":"fix","level":"info","msg":"Resync pengingat saat resume aplikasi + deteksi pergeseran jam perangkat + antrean sinkron setelah mutasi data; uji ubah jam ke 12:59, notifikasi 13:00 muncul; data emulator direset bersih"}
 {"t":"2026-12-25T01:22:27.493Z","stage":"build","level":"info","msg":"Font aplikasi diganti ke Plus Jakarta Sans (400-800, bundel lokal di assets/fonts)"}
 {"t":"2026-12-25T01:40:04.290Z","stage":"promo","level":"info","msg":"Tambah README (fitur, screenshot, cara build) + GitHub Release v1.0.0 dengan APK release"}
+{"t":"2026-12-25T01:49:41.954Z","stage":"docs","level":"info","msg":"Update docs/PRD.md sesuai implementasi terkini (3 tab, exact alarm, sqflite v2, font, ikon, rilis) + salin ke Downloads"}

@@ -8,9 +8,9 @@
     "prompt": "Aplikasi Flutter MediSafe untuk pasien atau keluarga mengatur jadwal minum obat dan mencatat kepatuhan. Bahasa Indonesia, data lokal shared_preferences/sqflite."
   },
   "current": {
-    "stage": "promo",
+    "stage": "docs",
     "status": "done",
-    "message": "README + screenshot + rilis GitHub v1.0.0 berisi APK release (medisafe-v1.0.0.apk)"
+    "message": "PRD diperbarui sesuai implementasi rilis 1.0.0 + salinan di Downloads"
   },
   "stages": [
     {
@@ -167,5 +167,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-25T01:40:04.290Z"
+  "updatedAt": "2026-12-25T01:49:41.954Z"
 }
